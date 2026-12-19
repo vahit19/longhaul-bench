@@ -151,6 +151,31 @@ python environments/generator.py --seed 100 --episodes 1000 --out runs/replay_wo
 python environments/generator.py --seed 43 --episodes 1000 --calibrated --out runs/calibrated_worlds/c43 # AI4I-calibrated
 ```
 
+### Case retention under miscoded maintenance feedback (ESWA study, 2026-12)
+
+This study compares eleven retention policies for the agent's case base under five models of noisy work-order feedback (independent, fault-specific, bursty, systematic and self-reinforcing "echo" miscoding), on 40 generated plants and on 10 real-record plants built from the public FAA Service Difficulty Reporting System. The case base depends only on the episode stream, the feedback seed and the configuration, never on the model's answers, so every policy can be compared by **exact replay** without a language model; agent runs then check the replay on the released plants.
+
+Policies (`agents/maintenance.py`): FIFO/compress, LRU, LFU, relative coverage (RC), ENN editing, support-weighted, MemoryBank-style and Generative-Agents-style recency, and three derived rules: RC-posterior, **CPD** (coverage × posterior correctness given support × age decay, τ = 1000 episodes) and **decayed support** (each confirmation weighted by λ^age, λ = 0.999). An oracle reference (`oracle_cpd`) that sees the true labels bounds the headroom.
+
+| Step | Script | Output |
+|---|---|---|
+| Real-record plants from FAA SDR exports | `scripts/sdr_plants.py` | `runs/sdr_plants/` |
+| Exact replay engine (self-test: `python scripts/replay_engine.py --selftest`) | `scripts/replay_engine.py` | — |
+| Replay grids: policies, budget, SDR | `scripts/eswa_replay_grid.py policies\|budget\|sdr` | `docs/eswa/grid_*.json` |
+| Plant-level paired statistics (sign-flip, Holm) | `scripts/eswa_replay_stats.py` | `docs/eswa/replay_stats.json` |
+| Parameter tuning on development plants (seeds 200–209) and leave-one-operator-out; seeds; tie-breaking | `scripts/eswa_round2.py`, `eswa_round2_tune_ext.py`, `eswa_round2_add.py`, `eswa_round2_stats.py` | `docs/eswa/round2_*.json` |
+| Tuned recency rules over all conditions | `scripts/eswa_tuned_grid.py`, `eswa_tuned_stats.py` | `docs/eswa/grid_tuned.json`, `tuned_stats.json` |
+| Decayed support and oracle references | `scripts/eswa_rivals.py`, `eswa_rivals_stats.py` | `docs/eswa/grid_rivals.json`, `rivals_stats.json` |
+| Drift in the solution streams | `scripts/eswa_drift.py` | `docs/eswa/drift.json` |
+| Ablation, precision over time | `scripts/eswa_ablation.py`, `eswa_time_curves.py` | ablation rows, `docs/eswa/time_curves.json` |
+| Tables, every quoted number, figures | `scripts/eswa_tables.py`, `eswa_figures.py` | `docs/eswa/numbers.json`, figures |
+| Agent campaign (Qwen2.5-3B and Llama-3.2-3B, Q4_K_M, llama.cpp b9918) | `scripts/pod_campaign.py --tiers 1,...,13`, host setup `scripts/pod_setup.sh`; tiers 12–13 are the matched replication in `runs/eswa/qwen-matched/` | `runs/eswa/` |
+| Agent statistics, replay check, accuracy prediction from Lemma 1, graded recall, incomplete-manual split, audit size | `scripts/eswa_agent_stats.py --out docs/eswa/agent_stats.json` | `docs/eswa/agent_stats.json` |
+| Agent contrast table | `scripts/eswa_agent_table.py` | table rows |
+| Composition of the recalled blocks (share with two or more correct records) per policy; `--seeds` repeats CPD vs decayed support over ten feedback seeds | `scripts/eswa_multicopy.py` | `docs/eswa/multicopy.json`, `multicopy_seeds.json` |
+
+Greedy decoding with llama.cpp is not bit-reproducible across GPU types or batch loads: a test-retest of one configuration (tier 10) on an RTX 3090 instead of the RTX 4090 changed 19% of its diagnoses and its accuracy by 2.6 points. `eswa_agent_stats.py` therefore contrasts only arms that ran together on one host, and the matched replication (tiers 12–13) runs all arms of a plant on one host. The replay scripts need only Python and the plant files; the grids take a few hours on a 16-core CPU (`--jobs`). The agent campaign needs a single GPU with 24 GB; `pod_setup.sh` verifies the GGUF files against `runs/gpu_provenance/sha.txt` before any run.
+
 ### M4 night matrix — 995 episodes/arm on `longhaul-v0-standard` (single seed, PILOT)
 
 | Arm | Exact acc. (95% CI) | Memory hit | p50 latency | Evictions (budget 100) |

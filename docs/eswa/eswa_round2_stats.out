@@ -1,0 +1,210 @@
+{
+ "tune": {
+  "rcpost_decay": {
+   "dev_best": "rcpost_decay_p_hat0.2_tau2000",
+   "test_tuned": 0.7633,
+   "test_default": 0.7626,
+   "test_oracle": 0.7633,
+   "test_oracle_cfg": "rcpost_decay_p_hat0.2_tau2000",
+   "sdr_loo": 0.4137,
+   "sdr_default": 0.4124,
+   "sdr_oracle": 0.4137,
+   "sdr_oracle_cfg": "rcpost_decay_p_hat0.2_tau2000",
+   "sdr_picks": [
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000"
+   ],
+   "test_by_cfg": {
+    "rcpost_decay_p_hat0.2_tau100": 0.717,
+    "rcpost_decay_p_hat0.2_tau1000": 0.7626,
+    "rcpost_decay_p_hat0.2_tau2000": 0.7633,
+    "rcpost_decay_p_hat0.2_tau250": 0.744,
+    "rcpost_decay_p_hat0.2_tau4000": 0.7633,
+    "rcpost_decay_p_hat0.2_tau500": 0.7572
+   },
+   "sdr_by_cfg": {
+    "rcpost_decay_p_hat0.2_tau100": 0.3999,
+    "rcpost_decay_p_hat0.2_tau1000": 0.4124,
+    "rcpost_decay_p_hat0.2_tau2000": 0.4137,
+    "rcpost_decay_p_hat0.2_tau250": 0.4045,
+    "rcpost_decay_p_hat0.2_tau4000": 0.4113,
+    "rcpost_decay_p_hat0.2_tau500": 0.4083
+   }
+  },
+  "genagents": {
+   "dev_best": "genagents_ga_decay0.9",
+   "test_tuned": 0.7499,
+   "test_default": 0.7154,
+   "test_oracle": 0.7499,
+   "test_oracle_cfg": "genagents_ga_decay0.9",
+   "sdr_loo": 0.4148,
+   "sdr_default": 0.4002,
+   "sdr_oracle": 0.4148,
+   "sdr_oracle_cfg": "genagents_ga_decay0.8",
+   "sdr_picks": [
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8"
+   ],
+   "test_by_cfg": {
+    "genagents_ga_decay0.5": 0.7499,
+    "genagents_ga_decay0.7": 0.7499,
+    "genagents_ga_decay0.8": 0.7499,
+    "genagents_ga_decay0.9": 0.7499,
+    "genagents_ga_decay0.95": 0.745,
+    "genagents_ga_decay0.98": 0.7276,
+    "genagents_ga_decay0.99": 0.7197,
+    "genagents_ga_decay0.995": 0.7154,
+    "genagents_ga_decay0.998": 0.7134,
+    "genagents_ga_decay0.999": 0.7125
+   },
+   "sdr_by_cfg": {
+    "genagents_ga_decay0.5": 0.4137,
+    "genagents_ga_decay0.7": 0.4144,
+    "genagents_ga_decay0.8": 0.4148,
+    "genagents_ga_decay0.9": 0.4138,
+    "genagents_ga_decay0.95": 0.4097,
+    "genagents_ga_decay0.98": 0.403,
+    "genagents_ga_decay0.99": 0.4004,
+    "genagents_ga_decay0.995": 0.4002,
+    "genagents_ga_decay0.998": 0.3998,
+    "genagents_ga_decay0.999": 0.3995
+   }
+  },
+  "memorybank": {
+   "dev_best": "memorybank_mb_gain100",
+   "test_tuned": 0.7223,
+   "test_default": 0.7162,
+   "test_oracle": 0.7227,
+   "test_oracle_cfg": "memorybank_mb_gain1000",
+   "sdr_loo": 0.3945,
+   "sdr_default": 0.3934,
+   "sdr_oracle": 0.3945,
+   "sdr_oracle_cfg": "memorybank_mb_gain0.3",
+   "sdr_picks": [
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3"
+   ],
+   "test_by_cfg": {
+    "memorybank_mb_gain0.1": 0.7017,
+    "memorybank_mb_gain0.3": 0.7117,
+    "memorybank_mb_gain1": 0.7162,
+    "memorybank_mb_gain10": 0.7214,
+    "memorybank_mb_gain100": 0.7223,
+    "memorybank_mb_gain1000": 0.7227,
+    "memorybank_mb_gain3": 0.7206,
+    "memorybank_mb_gain30": 0.7224,
+    "memorybank_mb_gain300": 0.7225
+   },
+   "sdr_by_cfg": {
+    "memorybank_mb_gain0.1": 0.3934,
+    "memorybank_mb_gain0.3": 0.3945,
+    "memorybank_mb_gain1": 0.3934,
+    "memorybank_mb_gain10": 0.3812,
+    "memorybank_mb_gain100": 0.3677,
+    "memorybank_mb_gain1000": 0.3657,
+    "memorybank_mb_gain3": 0.3905,
+    "memorybank_mb_gain30": 0.3741,
+    "memorybank_mb_gain300": 0.3661
+   }
+  },
+  "dsupport": {
+   "dev_best": "dsupport_lam0.999",
+   "test_tuned": 0.7688,
+   "test_default": 0.7489,
+   "test_oracle": 0.7688,
+   "test_oracle_cfg": "dsupport_lam0.999",
+   "sdr_loo": 0.4154,
+   "sdr_default": 0.4015,
+   "sdr_oracle": 0.4154,
+   "sdr_oracle_cfg": "dsupport_lam0.999",
+   "sdr_picks": [
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999"
+   ],
+   "test_by_cfg": {
+    "dsupport_lam0.8": 0.7114,
+    "dsupport_lam0.9": 0.7119,
+    "dsupport_lam0.95": 0.7131,
+    "dsupport_lam0.98": 0.7173,
+    "dsupport_lam0.99": 0.7292,
+    "dsupport_lam0.995": 0.7489,
+    "dsupport_lam0.998": 0.7673,
+    "dsupport_lam0.999": 0.7688,
+    "dsupport_lam0.9993": 0.7686,
+    "dsupport_lam0.9995": 0.7686,
+    "dsupport_lam0.9997": 0.7686,
+    "dsupport_lam1": 0.7318
+   },
+   "sdr_by_cfg": {
+    "dsupport_lam0.8": 0.3844,
+    "dsupport_lam0.9": 0.3849,
+    "dsupport_lam0.95": 0.3862,
+    "dsupport_lam0.98": 0.3904,
+    "dsupport_lam0.99": 0.3944,
+    "dsupport_lam0.995": 0.4015,
+    "dsupport_lam0.998": 0.4118,
+    "dsupport_lam0.999": 0.4154,
+    "dsupport_lam0.9993": 0.4151,
+    "dsupport_lam0.9995": 0.4143,
+    "dsupport_lam0.9997": 0.4133,
+    "dsupport_lam1": 0.3922
+   }
+  }
+ },
+ "seeds": {
+  "gen": {
+   "iid": {
+    "mean": {
+     "dsupport_lam0.999": 0.7756,
+     "enn": 0.5524,
+     "fifo": 0.6658,
+     "genagents": 0.7184,
+     "lfu": 0.7193,
+     "lru": 0.6813,
+     "memorybank": 0.716,
+     "rc": 0.713,
+     "rcpost_decay_p_hat0.2_tau1000": 0.7684,
+     "rcpost_p_hat0.2": 0.7531,
+     "support": 0.731
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0101,
+     "enn": 0.0088,
+     "fifo": 0.0081,
+     "genagents": 0.01,
+     "lfu": 0.0132,
+     "lru": 0.0088,
+     "memorybank": 0.0133,
+     "rc":

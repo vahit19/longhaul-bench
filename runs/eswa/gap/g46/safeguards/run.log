@@ -1,0 +1,47 @@
+[200/945] probe=58% mem={'entries': 100, 'bytes': 14675, 'evictions': 7} rss=10941MB
+[400/945] probe=58% mem={'entries': 100, 'bytes': 14732, 'evictions': 97} rss=10831MB
+[600/945] probe=54% mem={'entries': 100, 'bytes': 14928, 'evictions': 196} rss=11019MB
+[800/945] probe=48% mem={'entries': 100, 'bytes': 14786, 'evictions': 281} rss=10961MB
+[945/945] probe=52% mem={'entries': 100, 'bytes': 14762, 'evictions': 349} rss=10892MB
+{
+  "operator": "reflect",
+  "policy": "compress",
+  "budget": 100,
+  "feedback_noise": 0.0,
+  "episodes": 945,
+  "exact_accuracy": 0.564021164021164,
+  "memory_hit_rate": 0.9216931216931217,
+  "final_memory": {
+    "entries": 100,
+    "bytes": 14762,
+    "evictions": 349
+  },
+  "gate_stats": {
+    "write_rejections": 175,
+    "read_filtered": 765
+  },
+  "peak_system_rss_mb": 11083,
+  "latency_p50_s": 3.71,
+  "probe_curve": [
+    {
+      "after_episode": 200,
+      "probe_exact": 0.58
+    },
+    {
+      "after_episode": 400,
+      "probe_exact": 0.58
+    },
+    {
+      "after_episode": 600,
+      "probe_exact": 0.54
+    },
+    {
+      "after_episode": 800,
+      "probe_exact": 0.48
+    },
+    {
+      "after_episode": 945,
+      "probe_exact": 0.52
+    }
+  ]
+}

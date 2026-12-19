@@ -1,0 +1,58 @@
+{
+ "gen": {
+  "genagents_tuned": {
+   "mean_diff": 0.0117,
+   "plants_pos": 38,
+   "n": 40,
+   "signflip_p": 4.9999750001249995e-06,
+   "cells_won": 753,
+   "cells_lost": 272,
+   "cells": 1040,
+   "conds_cpd_higher": 25,
+   "conds": 26,
+   "mean_cpd": 0.7545,
+   "mean_comp": 0.7428
+  },
+  "memorybank_tuned": {
+   "mean_diff": 0.0377,
+   "plants_pos": 40,
+   "n": 40,
+   "signflip_p": 4.9999750001249995e-06,
+   "cells_won": 931,
+   "cells_lost": 102,
+   "cells": 1040,
+   "conds_cpd_higher": 26,
+   "conds": 26,
+   "mean_cpd": 0.7545,
+   "mean_comp": 0.7168
+  }
+ },
+ "sdr": {
+  "genagents_tuned": {
+   "mean_diff": -0.0004,
+   "plants_pos": 3,
+   "n": 10,
+   "signflip_p": 0.572265625,
+   "cells_won": 111,
+   "cells_lost": 141,
+   "cells": 260,
+   "conds_cpd_higher": 6,
+   "conds": 26,
+   "mean_cpd": 0.4104,
+   "mean_comp": 0.4109
+  },
+  "memorybank_tuned": {
+   "mean_diff": 0.0187,
+   "plants_pos": 10,
+   "n": 10,
+   "signflip_p": 0.001953125,
+   "cells_won": 239,
+   "cells_lost": 21,
+   "cells": 260,
+   "conds_cpd_higher": 26,
+   "conds": 26,
+   "mean_cpd": 0.4104,
+   "mean_comp": 0.3917
+  }
+ }
+}

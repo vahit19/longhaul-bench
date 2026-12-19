@@ -1,0 +1,92 @@
+{
+ "SWAA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-01",
+  "last": "2024-03-08",
+  "manual_gap": 0.092,
+  "distinct_solutions": 433,
+  "top_solution_share": 0.078
+ },
+ "AALA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-01",
+  "last": "2024-03-30",
+  "manual_gap": 0.254,
+  "distinct_solutions": 657,
+  "top_solution_share": 0.062
+ },
+ "DALA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-01",
+  "last": "2024-04-19",
+  "manual_gap": 0.686,
+  "distinct_solutions": 497,
+  "top_solution_share": 0.287
+ },
+ "CALA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-02",
+  "last": "2024-11-06",
+  "manual_gap": 0.471,
+  "distinct_solutions": 919,
+  "top_solution_share": 0.046
+ },
+ "SWIA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-01",
+  "last": "2024-09-24",
+  "manual_gap": 0.365,
+  "distinct_solutions": 566,
+  "top_solution_share": 0.05
+ },
+ "IPXA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-01",
+  "last": "2024-11-15",
+  "manual_gap": 0.514,
+  "distinct_solutions": 708,
+  "top_solution_share": 0.069
+ },
+ "FDEA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-03",
+  "last": "2025-04-29",
+  "manual_gap": 0.659,
+  "distinct_solutions": 561,
+  "top_solution_share": 0.061
+ },
+ "VNAA": {
+  "episodes": 2005,
+  "machines": 3,
+  "first": "2024-01-03",
+  "last": "2025-02-07",
+  "manual_gap": 0.262,
+  "distinct_solutions": 437,
+  "top_solution_share": 0.07
+ },
+ "ASAA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-01",
+  "last": "2025-05-02",
+  "manual_gap": 0.218,
+  "distinct_solutions": 341,
+  "top_solution_share": 0.094
+ },
+ "YENA": {
+  "episodes": 2005,
+  "machines": 6,
+  "first": "2024-01-04",
+  "last": "2025-04-20",
+  "manual_gap": 0.578,
+  "distinct_solutions": 685,
+  "top_solution_share": 0.069
+ }
+}

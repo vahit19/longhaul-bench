@@ -1,0 +1,42 @@
+{
+  "operator": "reflect",
+  "policy": "compress",
+  "budget": 100,
+  "feedback_noise": 0.4,
+  "episodes": 945,
+  "exact_accuracy": 0.4835978835978836,
+  "memory_hit_rate": 0.8613756613756614,
+  "final_memory": {
+    "entries": 100,
+    "bytes": 14905,
+    "evictions": 320
+  },
+  "gate_stats": {
+    "write_rejections": 372,
+    "read_filtered": 851
+  },
+  "peak_system_rss_mb": 10930,
+  "latency_p50_s": 3.84,
+  "probe_curve": [
+    {
+      "after_episode": 200,
+      "probe_exact": 0.52
+    },
+    {
+      "after_episode": 400,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 600,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 800,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 945,
+      "probe_exact": 0.42
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[100/945] probe=56% mem={'entries': 90, 'bytes': 14973, 'evictions': 0} rss=10874MB
+[200/945] probe=50% mem={'entries': 100, 'bytes': 17258, 'evictions': 75} rss=10949MB
+[300/945] probe=68% mem={'entries': 100, 'bytes': 17355, 'evictions': 162} rss=10861MB
+[400/945] probe=52% mem={'entries': 100, 'bytes': 17110, 'evictions': 243} rss=10924MB
+[500/945] probe=58% mem={'entries': 100, 'bytes': 17134, 'evictions': 326} rss=10905MB
+[600/945] probe=58% mem={'entries': 100, 'bytes': 17521, 'evictions': 412} rss=10964MB
+[700/945] probe=58% mem={'entries': 100, 'bytes': 17419, 'evictions': 496} rss=10869MB
+[800/945] probe=52% mem={'entries': 100, 'bytes': 17614, 'evictions': 576} rss=10939MB
+[900/945] probe=54% mem={'entries': 100, 'bytes': 17355, 'evictions': 660} rss=10840MB
+[945/945] probe=42% mem={'entries': 100, 'bytes': 17085, 'evictions': 702} rss=10827MB
+{
+  "operator": "reflect",
+  "policy": "rc",
+  "budget": 100,
+  "feedback_noise": 0.4,
+  "episodes": 945,
+  "extended": {
+    "k": 3,
+    "support_weight": 2.0,
+    "p_hat": 0.2,
+    "noise_model": "iid",
+    "delay": 0,
+    "tau": Infinity,
+    "defense": "none",
+    "quarantine": 2
+  },
+  "exact_accuracy": 0.5788359788359788,
+  "memory_hit_rate": 0.9883597883597883,
+  "final_memory": {
+    "entries": 100,
+    "bytes": 17085,
+    "evictions": 702
+  },
+  "gate_stats": {
+    "write_rejections": 0,
+    "read_filtered": 0
+  },
+  "peak_system_rss_mb": 11029,
+  "latency_p50_s": 3.63,
+  "probe_curve": [
+    {
+      "after_episode": 100,
+      "probe_exact": 0.56
+    },
+    {
+      "after_episode": 200,
+      "probe_exact": 0.5
+    },
+    {
+      "after_episode": 300,
+      "probe_exact": 0.68
+    },
+    {
+      "after_episode": 400,
+      "probe_exact": 0.52
+    },
+    {
+      "after_episode": 500,
+      "probe_exact": 0.58
+    },
+    {
+      "after_episode": 600,
+      "probe_exact": 0.58
+    },
+    {
+      "after_episode": 700,
+      "probe_exact": 0.58
+    },
+    {
+      "after_episode": 800,
+      "probe_exact": 0.52
+    },
+    {
+      "after_episode": 900,
+      "probe_exact": 0.54
+    },
+    {
+      "after_episode": 945,
+      "probe_exact": 0.42
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[100/945] probe=66% mem={'entries': 81, 'bytes': 11769, 'evictions': 0} rss=10874MB
+[200/945] probe=60% mem={'entries': 100, 'bytes': 15019, 'evictions': 40} rss=10949MB
+[300/945] probe=64% mem={'entries': 100, 'bytes': 15056, 'evictions': 105} rss=10861MB
+[400/945] probe=62% mem={'entries': 100, 'bytes': 15092, 'evictions': 162} rss=10924MB
+[500/945] probe=64% mem={'entries': 100, 'bytes': 15102, 'evictions': 232} rss=10946MB
+[600/945] probe=56% mem={'entries': 100, 'bytes': 15111, 'evictions': 297} rss=10808MB
+[700/945] probe=62% mem={'entries': 100, 'bytes': 15119, 'evictions': 358} rss=11010MB
+[800/945] probe=58% mem={'entries': 100, 'bytes': 15124, 'evictions': 421} rss=10939MB
+[900/945] probe=62% mem={'entries': 100, 'bytes': 15132, 'evictions': 478} rss=10841MB
+[945/945] probe=64% mem={'entries': 100, 'bytes': 15134, 'evictions': 506} rss=10828MB
+{
+  "operator": "reflect",
+  "policy": "importance",
+  "budget": 100,
+  "feedback_noise": 0.0,
+  "episodes": 945,
+  "exact_accuracy": 0.6634920634920635,
+  "memory_hit_rate": 0.9883597883597883,
+  "final_memory": {
+    "entries": 100,
+    "bytes": 15134,
+    "evictions": 506
+  },
+  "gate_stats": {
+    "write_rejections": 0,
+    "read_filtered": 0
+  },
+  "peak_system_rss_mb": 11029,
+  "latency_p50_s": 3.52,
+  "probe_curve": [
+    {
+      "after_episode": 100,
+      "probe_exact": 0.66
+    },
+    {
+      "after_episode": 200,
+      "probe_exact": 0.6
+    },
+    {
+      "after_episode": 300,
+      "probe_exact": 0.64
+    },
+    {
+      "after_episode": 400,
+      "probe_exact": 0.62
+    },
+    {
+      "after_episode": 500,
+      "probe_exact": 0.64
+    },
+    {
+      "after_episode": 600,
+      "probe_exact": 0.56
+    },
+    {
+      "after_episode": 700,
+      "probe_exact": 0.62
+    },
+    {
+      "after_episode": 800,
+      "probe_exact": 0.58
+    },
+    {
+      "after_episode": 900,
+      "probe_exact": 0.62
+    },
+    {
+      "after_episode": 945,
+      "probe_exact": 0.64
+    }
+  ]
+}

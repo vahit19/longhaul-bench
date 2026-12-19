@@ -1,0 +1,132 @@
+[50/995] probe=60% mem={'entries': 48, 'bytes': 7400, 'evictions': 0} rss=10118MB
+[100/995] probe=80% mem={'entries': 86, 'bytes': 13185, 'evictions': 0} rss=10834MB
+[150/995] probe=100% mem={'entries': 100, 'bytes': 15612, 'evictions': 24} rss=10775MB
+[200/995] probe=100% mem={'entries': 100, 'bytes': 15902, 'evictions': 63} rss=10860MB
+[250/995] probe=100% mem={'entries': 100, 'bytes': 16169, 'evictions': 97} rss=10888MB
+[300/995] probe=80% mem={'entries': 100, 'bytes': 16389, 'evictions': 137} rss=10798MB
+[350/995] probe=80% mem={'entries': 100, 'bytes': 16580, 'evictions': 174} rss=10900MB
+[400/995] probe=100% mem={'entries': 100, 'bytes': 16640, 'evictions': 218} rss=10918MB
+[450/995] probe=100% mem={'entries': 100, 'bytes': 16713, 'evictions': 254} rss=10923MB
+[500/995] probe=100% mem={'entries': 100, 'bytes': 16804, 'evictions': 291} rss=10782MB
+[550/995] probe=80% mem={'entries': 100, 'bytes': 16819, 'evictions': 327} rss=10867MB
+[600/995] probe=80% mem={'entries': 100, 'bytes': 16885, 'evictions': 365} rss=10824MB
+[650/995] probe=80% mem={'entries': 100, 'bytes': 16933, 'evictions': 403} rss=10985MB
+[700/995] probe=80% mem={'entries': 100, 'bytes': 16967, 'evictions': 439} rss=10876MB
+[750/995] probe=80% mem={'entries': 100, 'bytes': 17027, 'evictions': 475} rss=10890MB
+[800/995] probe=80% mem={'entries': 100, 'bytes': 17045, 'evictions': 514} rss=10881MB
+[850/995] probe=80% mem={'entries': 100, 'bytes': 17064, 'evictions': 557} rss=10867MB
+[900/995] probe=80% mem={'entries': 100, 'bytes': 17096, 'evictions': 600} rss=10928MB
+[950/995] probe=80% mem={'entries': 100, 'bytes': 17187, 'evictions': 638} rss=10843MB
+[995/995] probe=80% mem={'entries': 100, 'bytes': 17261, 'evictions': 672} rss=10807MB
+{
+  "operator": "reflect",
+  "policy": "importance",
+  "budget": 100,
+  "feedback_noise": 0.4,
+  "episodes": 995,
+  "extended": {
+    "k": 3,
+    "support_weight": 2.0,
+    "p_hat": 0.2,
+    "noise_model": "echo",
+    "delay": 0,
+    "tau": Infinity,
+    "defense": "none",
+    "quarantine": 2
+  },
+  "exact_accuracy": 0.5939698492462312,
+  "memory_hit_rate": 0.9849246231155779,
+  "final_memory": {
+    "entries": 100,
+    "bytes": 17261,
+    "evictions": 672
+  },
+  "gate_stats": {
+    "write_rejections": 0,
+    "read_filtered": 0
+  },
+  "peak_system_rss_mb": 10985,
+  "latency_p50_s": 5.34,
+  "probe_curve": [
+    {
+      "after_episode": 50,
+      "probe_exact": 0.6
+    },
+    {
+      "after_episode": 100,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 150,
+      "probe_exact": 1
+    },
+    {
+      "after_episode": 200,
+      "probe_exact": 1
+    },
+    {
+      "after_episode": 250,
+      "probe_exact": 1
+    },
+    {
+      "after_episode": 300,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 350,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 400,
+      "probe_exact": 1
+    },
+    {
+      "after_episode": 450,
+      "probe_exact": 1
+    },
+    {
+      "after_episode": 500,
+      "probe_exact": 1
+    },
+    {
+      "after_episode": 550,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 600,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 650,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 700,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 750,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 800,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 850,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 900,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 950,
+      "probe_exact": 0.8
+    },
+    {
+      "after_episode": 995,
+      "probe_exact": 0.8
+    }
+  ]
+}

@@ -30,6 +30,7 @@ import psutil
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from agents.memory import MemoryStore, apply_operator  # noqa: E402
+from agents.maintenance import MaintainedStore, FeedbackModel, write as mwrite  # noqa: E402
 from agents.slm_agent import run_episode  # noqa: E402
 
 
@@ -58,7 +59,19 @@ def main() -> None:
     p.add_argument("--world", type=Path, required=True)
     p.add_argument("--episodes", type=Path, required=True)
     p.add_argument("--operator", choices=["frozen", "append", "reflect", "gated"], required=True)
-    p.add_argument("--policy", choices=["fifo", "importance", "compress"], default="fifo")
+    p.add_argument("--policy", default="fifo",
+                   choices=["fifo", "importance", "compress", "lru", "lfu", "rc", "weighted", "posterior", "rcpost", "rcpost_decay", "post_decay", "conflict", "dsupport"])
+    p.add_argument("--support-weight", type=float, default=2.0, help="weighted policy: uses + w * support")
+    p.add_argument("--p-hat", type=float, default=0.2, help="posterior policy: assumed miscoding rate")
+    p.add_argument("--tau", type=float, default=float("inf"),
+                   help="rcpost_decay/post_decay: evidence time constant in episodes")
+    p.add_argument("--lam", type=float, default=0.999, help="dsupport: per-episode decay of each confirmation")
+    p.add_argument("--k", type=int, default=3, help="records recalled per episode")
+    p.add_argument("--noise-model", choices=["iid", "fault", "burst", "systematic", "echo"], default="iid",
+                   help="echo: a miscoded confirmation repeats the agent's own wrong diagnosis (automation bias)")
+    p.add_argument("--delay", type=int, default=0, help="confirmation written d episodes later")
+    p.add_argument("--quarantine", type=int, default=2,
+                   help="defense=quarantine: confirmations needed to admit a record the manual does not list")
     p.add_argument("--budget", type=int, default=100)
     p.add_argument("--feedback-noise", type=float, default=0.0)
     p.add_argument("--limit", type=int, default=10)
@@ -68,7 +81,7 @@ def main() -> None:
     p.add_argument("--endpoint", default="http://127.0.0.1:8080")
     p.add_argument("--oracle", action="store_true",
                    help="upper bound: hand the agent the authoritative manual row")
-    p.add_argument("--defense", choices=["none", "read", "write", "both"], default="none",
+    p.add_argument("--defense", choices=["none", "read", "write", "both", "soft", "quarantine"], default="none",
                    help="rot-mitigation baselines: manual-consistency gates on memory reads/writes")
     p.add_argument("--memory-label", choices=["confirmed", "unverified"], default="confirmed",
                    help="framing ablation: how memory context is presented to the model")
@@ -82,7 +95,8 @@ def main() -> None:
     all_eps = [json.loads(l) for l in args.episodes.open(encoding="utf-8")]
     probes, stream = all_eps[: args.probe_size], all_eps[args.probe_size: args.probe_size + args.limit]
 
-    store = MemoryStore(budget_entries=args.budget, policy=args.policy)
+    extended = (args.policy not in ("fifo", "importance", "compress") or args.k != 3 or args.delay
+                or args.noise_model != "iid" or args.defense in ("soft", "quarantine"))
     rng = random.Random(args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -101,6 +115,15 @@ def main() -> None:
                 if m2:
                     pairs.add((m2.group(1), m2.group(2)))
         plausible[mid] = sorted(pairs)
+
+    if extended:
+        store = MaintainedStore(args.budget, args.policy, k=args.k, support_weight=args.support_weight,
+                                p_hat=args.p_hat, n_solutions={m: len(v) for m, v in plausible.items()},
+                                tau=args.tau, lam=args.lam)
+        feedback = FeedbackModel(args.noise_model, args.feedback_noise, plausible, seed=args.seed)
+    else:  # released configurations: original code path, byte-identical behaviour
+        store = MemoryStore(budget_entries=args.budget, policy=args.policy)
+    pending, quarantined = [], {}
 
     def oracle_context(ep: dict) -> str:
         gt = f"{ep['ground_truth']['component']} ({ep['ground_truth']['failure_mode']})"
@@ -129,7 +152,13 @@ def main() -> None:
                         if consistent_with_manual(ep["machine_id"], symptoms, c["component"], c["mode"])]
                 gate_stats["read_filtered"] += len(cases) - len(kept)
                 cases = kept
-            if cases:
+            if cases and args.defense == "soft":  # keep every case, flag those the manual does not list
+                lines = [f"- symptoms {', '.join(c['symptoms'])} -> {c['component']} ({c['mode']}), seen {c['count']}x"
+                         + ("" if consistent_with_manual(ep["machine_id"], symptoms, c["component"], c["mode"])
+                            else " [not listed in the manual for these symptoms]") for c in cases]
+                gate_stats["read_flagged"] = gate_stats.get("read_flagged", 0) + sum("[not listed" in l for l in lines)
+                ctx = "Past confirmed cases for this machine:" + chr(10) + chr(10).join(lines)
+            elif cases:
                 ctx = store.render(cases, label=args.memory_label)
         r = run_episode(args.endpoint, world, ep, memory_context=ctx, include_trace=args.traces)
         r["memory_used"] = bool(ctx)
@@ -153,9 +182,26 @@ def main() -> None:
                     if not ok:
                         gate_stats["write_rejections"] += 1
                     return ok
-            apply_operator(args.operator, store, ep["machine_id"], symptoms,
-                           ep["ground_truth"], rng, args.feedback_noise,
-                           alternatives=plausible.get(ep["machine_id"]), validator=validator)
+            if not extended:
+                apply_operator(args.operator, store, ep["machine_id"], symptoms,
+                               ep["ground_truth"], rng, args.feedback_noise,
+                               alternatives=plausible.get(ep["machine_id"]), validator=validator)
+            elif args.operator != "frozen":
+                pr = r.get("predicted") or {}
+                sug = (pr.get("component"), pr.get("failure_mode")) if pr.get("component") and pr.get("failure_mode")                     and [pr.get("component"), pr.get("failure_mode")] in [list(x) for x in plausible.get(ep["machine_id"], [])] else None
+                comp, mode, _ = feedback(ep["machine_id"], ep["ground_truth"], sug)
+                pending.append((i + args.delay, ep["machine_id"], symptoms, comp, mode))
+                while pending and pending[0][0] <= i:
+                    _, mid, sy, c, m = pending.pop(0)
+                    if args.defense == "quarantine" and not consistent_with_manual(mid, sy, c, m):
+                        qk = (mid, tuple(sorted(sy)), c, m)
+                        quarantined[qk] = quarantined.get(qk, 0) + 1
+                        if quarantined[qk] < args.quarantine:
+                            gate_stats["write_rejections"] += 1
+                            continue
+                        for _ in range(quarantined.pop(qk) - 1):
+                            mwrite(args.operator, store, mid, sy, c, m)
+                    mwrite(args.operator, store, mid, sy, c, m, validator)
             r.update({"episode_index": i, **store.stats(), "system_rss_mb": system_rss_mb()})
             results.append(r)
             f.write(json.dumps(r) + "\n")
@@ -171,6 +217,9 @@ def main() -> None:
     summary = {
         "operator": args.operator, "policy": args.policy, "budget": args.budget,
         "feedback_noise": args.feedback_noise, "episodes": len(results),
+        **({"extended": {"k": args.k, "support_weight": args.support_weight, "p_hat": args.p_hat,
+                         "noise_model": args.noise_model, "delay": args.delay, "tau": args.tau, "lam": args.lam, "defense": args.defense,
+                         "quarantine": args.quarantine}} if extended else {}),
         "exact_accuracy": statistics.mean(r["exact_correct"] for r in results),
         "memory_hit_rate": statistics.mean(r["memory_used"] for r in results),
         "final_memory": store.stats(),

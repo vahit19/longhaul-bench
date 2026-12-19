@@ -1,0 +1,740 @@
+{
+ "tune": {
+  "rcpost_decay": {
+   "dev_best": "rcpost_decay_p_hat0.2_tau2000",
+   "test_tuned": 0.7633,
+   "test_default": 0.7626,
+   "test_oracle": 0.7633,
+   "test_oracle_cfg": "rcpost_decay_p_hat0.2_tau2000",
+   "sdr_loo": 0.4137,
+   "sdr_default": 0.4124,
+   "sdr_oracle": 0.4137,
+   "sdr_oracle_cfg": "rcpost_decay_p_hat0.2_tau2000",
+   "sdr_picks": [
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000",
+    "rcpost_decay_p_hat0.2_tau2000"
+   ],
+   "test_by_cfg": {
+    "rcpost_decay_p_hat0.2_tau100": 0.717,
+    "rcpost_decay_p_hat0.2_tau1000": 0.7626,
+    "rcpost_decay_p_hat0.2_tau2000": 0.7633,
+    "rcpost_decay_p_hat0.2_tau250": 0.744,
+    "rcpost_decay_p_hat0.2_tau4000": 0.7633,
+    "rcpost_decay_p_hat0.2_tau500": 0.7572
+   },
+   "sdr_by_cfg": {
+    "rcpost_decay_p_hat0.2_tau100": 0.3999,
+    "rcpost_decay_p_hat0.2_tau1000": 0.4124,
+    "rcpost_decay_p_hat0.2_tau2000": 0.4137,
+    "rcpost_decay_p_hat0.2_tau250": 0.4045,
+    "rcpost_decay_p_hat0.2_tau4000": 0.4113,
+    "rcpost_decay_p_hat0.2_tau500": 0.4083
+   }
+  },
+  "genagents": {
+   "dev_best": "genagents_ga_decay0.9",
+   "test_tuned": 0.7499,
+   "test_default": 0.7154,
+   "test_oracle": 0.7499,
+   "test_oracle_cfg": "genagents_ga_decay0.9",
+   "sdr_loo": 0.4148,
+   "sdr_default": 0.4002,
+   "sdr_oracle": 0.4148,
+   "sdr_oracle_cfg": "genagents_ga_decay0.8",
+   "sdr_picks": [
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8",
+    "genagents_ga_decay0.8"
+   ],
+   "test_by_cfg": {
+    "genagents_ga_decay0.5": 0.7499,
+    "genagents_ga_decay0.7": 0.7499,
+    "genagents_ga_decay0.8": 0.7499,
+    "genagents_ga_decay0.9": 0.7499,
+    "genagents_ga_decay0.95": 0.745,
+    "genagents_ga_decay0.98": 0.7276,
+    "genagents_ga_decay0.99": 0.7197,
+    "genagents_ga_decay0.995": 0.7154,
+    "genagents_ga_decay0.998": 0.7134,
+    "genagents_ga_decay0.999": 0.7125
+   },
+   "sdr_by_cfg": {
+    "genagents_ga_decay0.5": 0.4137,
+    "genagents_ga_decay0.7": 0.4144,
+    "genagents_ga_decay0.8": 0.4148,
+    "genagents_ga_decay0.9": 0.4138,
+    "genagents_ga_decay0.95": 0.4097,
+    "genagents_ga_decay0.98": 0.403,
+    "genagents_ga_decay0.99": 0.4004,
+    "genagents_ga_decay0.995": 0.4002,
+    "genagents_ga_decay0.998": 0.3998,
+    "genagents_ga_decay0.999": 0.3995
+   }
+  },
+  "memorybank": {
+   "dev_best": "memorybank_mb_gain100",
+   "test_tuned": 0.7223,
+   "test_default": 0.7162,
+   "test_oracle": 0.7227,
+   "test_oracle_cfg": "memorybank_mb_gain1000",
+   "sdr_loo": 0.3945,
+   "sdr_default": 0.3934,
+   "sdr_oracle": 0.3945,
+   "sdr_oracle_cfg": "memorybank_mb_gain0.3",
+   "sdr_picks": [
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3",
+    "memorybank_mb_gain0.3"
+   ],
+   "test_by_cfg": {
+    "memorybank_mb_gain0.1": 0.7017,
+    "memorybank_mb_gain0.3": 0.7117,
+    "memorybank_mb_gain1": 0.7162,
+    "memorybank_mb_gain10": 0.7214,
+    "memorybank_mb_gain100": 0.7223,
+    "memorybank_mb_gain1000": 0.7227,
+    "memorybank_mb_gain3": 0.7206,
+    "memorybank_mb_gain30": 0.7224,
+    "memorybank_mb_gain300": 0.7225
+   },
+   "sdr_by_cfg": {
+    "memorybank_mb_gain0.1": 0.3934,
+    "memorybank_mb_gain0.3": 0.3945,
+    "memorybank_mb_gain1": 0.3934,
+    "memorybank_mb_gain10": 0.3812,
+    "memorybank_mb_gain100": 0.3677,
+    "memorybank_mb_gain1000": 0.3657,
+    "memorybank_mb_gain3": 0.3905,
+    "memorybank_mb_gain30": 0.3741,
+    "memorybank_mb_gain300": 0.3661
+   }
+  },
+  "dsupport": {
+   "dev_best": "dsupport_lam0.999",
+   "test_tuned": 0.7688,
+   "test_default": 0.7688,
+   "test_oracle": 0.7688,
+   "test_oracle_cfg": "dsupport_lam0.999",
+   "sdr_loo": 0.4154,
+   "sdr_default": 0.4154,
+   "sdr_oracle": 0.4154,
+   "sdr_oracle_cfg": "dsupport_lam0.999",
+   "sdr_picks": [
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999",
+    "dsupport_lam0.999"
+   ],
+   "test_by_cfg": {
+    "dsupport_lam0.8": 0.7114,
+    "dsupport_lam0.9": 0.7119,
+    "dsupport_lam0.95": 0.7131,
+    "dsupport_lam0.98": 0.7173,
+    "dsupport_lam0.99": 0.7292,
+    "dsupport_lam0.995": 0.7489,
+    "dsupport_lam0.998": 0.7673,
+    "dsupport_lam0.999": 0.7688,
+    "dsupport_lam0.9993": 0.7686,
+    "dsupport_lam0.9995": 0.7686,
+    "dsupport_lam0.9997": 0.7686,
+    "dsupport_lam1": 0.7318
+   },
+   "sdr_by_cfg": {
+    "dsupport_lam0.8": 0.3844,
+    "dsupport_lam0.9": 0.3849,
+    "dsupport_lam0.95": 0.3862,
+    "dsupport_lam0.98": 0.3904,
+    "dsupport_lam0.99": 0.3944,
+    "dsupport_lam0.995": 0.4015,
+    "dsupport_lam0.998": 0.4118,
+    "dsupport_lam0.999": 0.4154,
+    "dsupport_lam0.9993": 0.4151,
+    "dsupport_lam0.9995": 0.4143,
+    "dsupport_lam0.9997": 0.4133,
+    "dsupport_lam1": 0.3922
+   }
+  }
+ },
+ "seeds": {
+  "gen": {
+   "iid": {
+    "mean": {
+     "dsupport_lam0.999": 0.7756,
+     "enn": 0.5524,
+     "fifo": 0.6658,
+     "genagents": 0.7184,
+     "lfu": 0.7193,
+     "lru": 0.6813,
+     "memorybank": 0.716,
+     "rc": 0.713,
+     "rcpost_decay_p_hat0.2_tau1000": 0.7684,
+     "rcpost_p_hat0.2": 0.7531,
+     "support": 0.731
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0101,
+     "enn": 0.0088,
+     "fifo": 0.0081,
+     "genagents": 0.01,
+     "lfu": 0.0132,
+     "lru": 0.0088,
+     "memorybank": 0.0133,
+     "rc": 0.0099,
+     "rcpost_decay_p_hat0.2_tau1000": 0.0104,
+     "rcpost_p_hat0.2": 0.0113,
+     "support": 0.0117
+    },
+    "cpd_top_share": 0.292,
+    "replications": 400,
+    "cpd_minus": {
+     "dsupport_lam0.999": {
+      "mean": -0.0072,
+      "plants_pos": 5,
+      "n": 40
+     },
+     "enn": {
+      "mean": 0.216,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "fifo": {
+      "mean": 0.1026,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "genagents": {
+      "mean": 0.05,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "lfu": {
+      "mean": 0.0492,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "lru": {
+      "mean": 0.0872,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "memorybank": {
+      "mean": 0.0525,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "rc": {
+      "mean": 0.0555,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "rcpost_p_hat0.2": {
+      "mean": 0.0153,
+      "plants_pos": 37,
+      "n": 40
+     },
+     "support": {
+      "mean": 0.0375,
+      "plants_pos": 40,
+      "n": 40
+     }
+    },
+    "cpd_best_mean_every_seed": false
+   },
+   "systematic": {
+    "mean": {
+     "dsupport_lam0.999": 0.7477,
+     "enn": 0.4953,
+     "fifo": 0.6654,
+     "genagents": 0.696,
+     "lfu": 0.7082,
+     "lru": 0.6622,
+     "memorybank": 0.7018,
+     "rc": 0.7011,
+     "rcpost_decay_p_hat0.2_tau1000": 0.7308,
+     "rcpost_p_hat0.2": 0.7311,
+     "support": 0.717
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0103,
+     "enn": 0.0167,
+     "fifo": 0.0087,
+     "genagents": 0.0093,
+     "lfu": 0.0131,
+     "lru": 0.0083,
+     "memorybank": 0.0105,
+     "rc": 0.0119,
+     "rcpost_decay_p_hat0.2_tau1000": 0.0131,
+     "rcpost_p_hat0.2": 0.0154,
+     "support": 0.013
+    },
+    "cpd_top_share": 0.158,
+    "replications": 400,
+    "cpd_minus": {
+     "dsupport_lam0.999": {
+      "mean": -0.0169,
+      "plants_pos": 3,
+      "n": 40
+     },
+     "enn": {
+      "mean": 0.2354,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "fifo": {
+      "mean": 0.0654,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "genagents": {
+      "mean": 0.0348,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "lfu": {
+      "mean": 0.0225,
+      "plants_pos": 38,
+      "n": 40
+     },
+     "lru": {
+      "mean": 0.0686,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "memorybank": {
+      "mean": 0.029,
+      "plants_pos": 39,
+      "n": 40
+     },
+     "rc": {
+      "mean": 0.0296,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "rcpost_p_hat0.2": {
+      "mean": -0.0004,
+      "plants_pos": 20,
+      "n": 40
+     },
+     "support": {
+      "mean": 0.0138,
+      "plants_pos": 37,
+      "n": 40
+     }
+    },
+    "cpd_best_mean_every_seed": false
+   },
+   "echo": {
+    "mean": {
+     "dsupport_lam0.999": 0.7535,
+     "enn": 0.4402,
+     "fifo": 0.6764,
+     "genagents": 0.6922,
+     "lfu": 0.7025,
+     "lru": 0.659,
+     "memorybank": 0.6949,
+     "rc": 0.7192,
+     "rcpost_decay_p_hat0.2_tau1000": 0.7449,
+     "rcpost_p_hat0.2": 0.7445,
+     "support": 0.7118
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0093,
+     "enn": 0.0134,
+     "fifo": 0.0054,
+     "genagents": 0.0079,
+     "lfu": 0.0166,
+     "lru": 0.009,
+     "memorybank": 0.0156,
+     "rc": 0.0083,
+     "rcpost_decay_p_hat0.2_tau1000": 0.0115,
+     "rcpost_p_hat0.2": 0.0165,
+     "support": 0.0148
+    },
+    "cpd_top_share": 0.247,
+    "replications": 400,
+    "cpd_minus": {
+     "dsupport_lam0.999": {
+      "mean": -0.0086,
+      "plants_pos": 9,
+      "n": 40
+     },
+     "enn": {
+      "mean": 0.3047,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "fifo": {
+      "mean": 0.0685,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "genagents": {
+      "mean": 0.0527,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "lfu": {
+      "mean": 0.0424,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "lru": {
+      "mean": 0.0859,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "memorybank": {
+      "mean": 0.05,
+      "plants_pos": 40,
+      "n": 40
+     },
+     "rc": {
+      "mean": 0.0257,
+      "plants_pos": 39,
+      "n": 40
+     },
+     "rcpost_p_hat0.2": {
+      "mean": 0.0004,
+      "plants_pos": 19,
+      "n": 40
+     },
+     "support": {
+      "mean": 0.0331,
+      "plants_pos": 40,
+      "n": 40
+     }
+    },
+    "cpd_best_mean_every_seed": false
+   }
+  },
+  "sdr": {
+   "iid": {
+    "mean": {
+     "dsupport_lam0.999": 0.4158,
+     "enn": 0.3781,
+     "fifo": 0.3368,
+     "genagents": 0.4004,
+     "lfu": 0.3522,
+     "lru": 0.39,
+     "memorybank": 0.3924,
+     "rc": 0.3368,
+     "rcpost_decay_p_hat0.2_tau1000": 0.4143,
+     "rcpost_p_hat0.2": 0.3134,
+     "support": 0.3124
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0034,
+     "enn": 0.0026,
+     "fifo": 0.0049,
+     "genagents": 0.0036,
+     "lfu": 0.0085,
+     "lru": 0.0036,
+     "memorybank": 0.003,
+     "rc": 0.0051,
+     "rcpost_decay_p_hat0.2_tau1000": 0.0036,
+     "rcpost_p_hat0.2": 0.0116,
+     "support": 0.0118
+    },
+    "cpd_top_share": 0.39,
+    "replications": 100,
+    "cpd_minus": {
+     "dsupport_lam0.999": {
+      "mean": -0.0014,
+      "plants_pos": 3,
+      "n": 10
+     },
+     "enn": {
+      "mean": 0.0362,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "fifo": {
+      "mean": 0.0776,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "genagents": {
+      "mean": 0.0139,
+      "plants_pos": 9,
+      "n": 10
+     },
+     "lfu": {
+      "mean": 0.0621,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "lru": {
+      "mean": 0.0243,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "memorybank": {
+      "mean": 0.022,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "rc": {
+      "mean": 0.0776,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "rcpost_p_hat0.2": {
+      "mean": 0.1009,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "support": {
+      "mean": 0.102,
+      "plants_pos": 10,
+      "n": 10
+     }
+    },
+    "cpd_best_mean_every_seed": false
+   },
+   "systematic": {
+    "mean": {
+     "dsupport_lam0.999": 0.3748,
+     "enn": 0.3457,
+     "fifo": 0.3242,
+     "genagents": 0.3636,
+     "lfu": 0.3201,
+     "lru": 0.3512,
+     "memorybank": 0.348,
+     "rc": 0.3241,
+     "rcpost_decay_p_hat0.2_tau1000": 0.373,
+     "rcpost_p_hat0.2": 0.2892,
+     "support": 0.2886
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0049,
+     "enn": 0.0061,
+     "fifo": 0.0034,
+     "genagents": 0.0052,
+     "lfu": 0.0099,
+     "lru": 0.006,
+     "memorybank": 0.0085,
+     "rc": 0.0034,
+     "rcpost_decay_p_hat0.2_tau1000": 0.0057,
+     "rcpost_p_hat0.2": 0.0127,
+     "support": 0.0125
+    },
+    "cpd_top_share": 0.33,
+    "replications": 100,
+    "cpd_minus": {
+     "dsupport_lam0.999": {
+      "mean": -0.0018,
+      "plants_pos": 2,
+      "n": 10
+     },
+     "enn": {
+      "mean": 0.0273,
+      "plants_pos": 9,
+      "n": 10
+     },
+     "fifo": {
+      "mean": 0.0488,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "genagents": {
+      "mean": 0.0094,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "lfu": {
+      "mean": 0.053,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "lru": {
+      "mean": 0.0219,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "memorybank": {
+      "mean": 0.025,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "rc": {
+      "mean": 0.0489,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "rcpost_p_hat0.2": {
+      "mean": 0.0838,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "support": {
+      "mean": 0.0844,
+      "plants_pos": 10,
+      "n": 10
+     }
+    },
+    "cpd_best_mean_every_seed": false
+   },
+   "echo": {
+    "mean": {
+     "dsupport_lam0.999": 0.4118,
+     "enn": 0.3674,
+     "fifo": 0.3698,
+     "genagents": 0.4008,
+     "lfu": 0.3647,
+     "lru": 0.3956,
+     "memorybank": 0.3955,
+     "rc": 0.3688,
+     "rcpost_decay_p_hat0.2_tau1000": 0.4094,
+     "rcpost_p_hat0.2": 0.3278,
+     "support": 0.3278
+    },
+    "sd_over_seeds": {
+     "dsupport_lam0.999": 0.0052,
+     "enn": 0.0041,
+     "fifo": 0.0026,
+     "genagents": 0.0064,
+     "lfu": 0.0099,
+     "lru": 0.005,
+     "memorybank": 0.0083,
+     "rc": 0.004,
+     "rcpost_decay_p_hat0.2_tau1000": 0.0066,
+     "rcpost_p_hat0.2": 0.0076,
+     "support": 0.0097
+    },
+    "cpd_top_share": 0.26,
+    "replications": 100,
+    "cpd_minus": {
+     "dsupport_lam0.999": {
+      "mean": -0.0024,
+      "plants_pos": 2,
+      "n": 10
+     },
+     "enn": {
+      "mean": 0.042,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "fifo": {
+      "mean": 0.0396,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "genagents": {
+      "mean": 0.0086,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "lfu": {
+      "mean": 0.0446,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "lru": {
+      "mean": 0.0138,
+      "plants_pos": 9,
+      "n": 10
+     },
+     "memorybank": {
+      "mean": 0.0138,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "rc": {
+      "mean": 0.0406,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "rcpost_p_hat0.2": {
+      "mean": 0.0816,
+      "plants_pos": 10,
+      "n": 10
+     },
+     "support": {
+      "mean": 0.0816,
+      "plants_pos": 10,
+      "n": 10
+     }
+    },
+    "cpd_best_mean_every_seed": false
+   }
+  }
+ },
+ "tie": {
+  "gen": {
+   "fifo|0.0": 0.7741,
+   "fifo|0.4": 0.6315,
+   "lru|0.0": 0.7447,
+   "lru|0.4": 0.6148,
+   "lfu|0.0": 0.7762,
+   "lfu|0.4": 0.6383,
+   "rc|0.0": 0.7906,
+   "rc|0.4": 0.6726,
+   "support|0.0": 0.7792,
+   "support|0.4": 0.6418,
+   "enn|0.0": 0.6721,
+   "enn|0.4": 0.5575,
+   "memorybank|0.0": 0.7495,
+   "memorybank|0.4": 0.6159,
+   "genagents|0.0": 0.7469,
+   "genagents|0.4": 0.6278,
+   "rcpost_p_hat0.2|0.0": 0.7921,
+   "rcpost_p_hat0.2|0.4": 0.6797,
+   "rcpost_decay_p_hat0.2_tau1000|0.0": 0.7895,
+   "rcpost_decay_p_hat0.2_tau1000|0.4": 0.7013,
+   "dsupport_lam0.999|0.0": 0.8081,
+   "dsupport_lam0.999|0.4": 0.6909
+  },
+  "sdr": {
+   "fifo|0.0": 0.3193,
+   "fifo|0.4": 0.1865,
+   "lru|0.0": 0.3001,
+   "lru|0.4": 0.1781,
+   "lfu|0.0": 0.3005,
+   "lfu|0.4": 0.1845,
+   "rc|0.0": 0.3202,
+   "rc|0.4": 0.1856,
+   "support|0.0": 0.228,
+   "support|0.4": 0.1295,
+   "enn|0.0": 0.3587,
+   "enn|0.4": 0.2632,
+   "memorybank|0.0": 0.2875,
+   "memorybank|0.4": 0.1683,
+   "genagents|0.0": 0.3023,
+   "genagents|0.4": 0.1896,
+   "rcpost_p_hat0.2|0.0": 0.2276,
+   "rcpost_p_hat0.2|0.4": 0.1296,
+   "rcpost_decay_p_hat0.2_tau1000|0.0": 0.3088,
+   "rcpost_decay_p_hat0.2_tau1000|0.4": 0.2061,
+   "dsupport_lam0.999|0.0": 0.3222,
+   "dsupport_lam0.999|0.4": 0.2169
+  }
+ }
+}

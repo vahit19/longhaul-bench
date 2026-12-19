@@ -22,3 +22,8 @@ docs/RELATED_WORK.md
 runs/replay_worlds/
 # hosted Gemma runs abandoned (provider returned degenerate text); kept locally, not released
 runs/api_gemma4b_*/
+
+# downloaded copies of GPU-host results (merged into runs/eswa) and pre-merge backups
+runs/dl_*/
+runs/eswa_dl*/
+docs/eswa/round2_pre_ds/

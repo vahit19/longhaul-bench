@@ -1,0 +1,12 @@
+FIFO & -- & -- & -- & 0.684 & 0.649 & 0.48 & 0.352 & 0.331 \\
+LRU & -- & -- & recency & 0.676 & 0.663 & 0.39 & 0.389 & 0.388 \\
+RC & yes & -- & -- & 0.719 & 0.694 & 0.37 & 0.352 & 0.331 \\
+Posterior & -- & yes & -- & 0.726 & 0.712 & 0.40 & 0.313 & 0.322 \\
+RC $\times$ decay & yes & -- & yes & 0.709 & 0.700 & 0.28 & 0.395 & 0.390 \\
+Posterior $\times$ decay & -- & yes & yes & 0.726 & 0.711 & 0.39 & 0.344 & 0.347 \\
+RC-posterior & yes & yes & -- & 0.749 & 0.740 & 0.28 & 0.313 & 0.322 \\
+CPD & yes & yes & yes & 0.754 & 0.752 & 0.22 & 0.409 & 0.411 \\
+CPD, age from confirmations only & yes & yes & conf. & 0.765 & 0.761 & 0.29 & 0.399 & 0.390 \\
+RC-posterior, recency ties & yes & yes & ties & 0.765 & 0.765 & 0.22 & 0.398 & 0.412 \\
+CPD, rival-record posterior & yes & rivals & yes & 0.743 & 0.744 & 0.20 & 0.252 & 0.271 \\
+Decayed support & -- & support & per conf. & 0.764 & 0.759 & 0.32 & 0.412 & 0.412 \\
