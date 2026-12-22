@@ -93,10 +93,21 @@ def main():
         for r in stream:
             for s in r["symptoms"]:
                 code(s)
+        # Fields the agent reads in the generated plants. The reports carry a free-text Discrepancy
+        # field, but it states the corrective action taken ("C/A: removed and replaced ..."), so it
+        # names the solution of the very episode and cannot be shown to the agent; the coded
+        # symptoms are therefore the agent's only observation, as in the replay study.
         eps = [{"episode_id": f"E{i + 1:05d}", "machine_id": mid[r["model"]],
                 "alarms": [{"code": codes[s]} for s in r["symptoms"]],
+                "log_excerpt": [f"[{mid[r['model']]}] no maintenance log text available for this report"],
+                "operator_note": "No operator note recorded.",
                 "ground_truth": {"component": r["component"], "failure_mode": r["mode"]}}
                for i, r in enumerate(stream)]
+        # Real past repairs of the machine: the operator's own reports of the previous year, the
+        # same records the manual is built from, in date order.
+        history = [{"machine_id": mid[r["model"]], "date": str(r["date"]),
+                    "component": r["component"], "failure_mode": r["mode"]}
+                   for r in sorted(hist, key=lambda r: (r["date"], r["ctl"])) if r["model"] in mid]
         known = {(mm["machine_id"], c) for mm in manuals for row in mm["sections"][0]["rows"] for c in row["possible_causes"]}
         gap = sum((e["machine_id"], f"{e['ground_truth']['component']} ({e['ground_truth']['failure_mode']})") not in known
                   for e in eps) / len(eps)
@@ -104,7 +115,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "world.json").write_text(json.dumps({"source": "FAA SDRS", "operator": op,
             "machines": [{"machine_id": v, "aircraft_model": k} for k, v in mid.items()],
-            "alarm_table": alarm_table, "manuals": manuals}), encoding="utf-8")
+            "alarm_table": alarm_table, "manuals": manuals,
+            "maintenance_history": history}), encoding="utf-8")
         with (d / "episodes.jsonl").open("w", encoding="utf-8") as f:
             for e in eps:
                 f.write(json.dumps(e) + "\n")
