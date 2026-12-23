@@ -1,0 +1,1531 @@
+{
+  "operators": [
+    "AALA",
+    "ASAA",
+    "CALA",
+    "DALA",
+    "FDEA",
+    "IPXA",
+    "SWAA",
+    "SWIA",
+    "VNAA",
+    "YENA"
+  ],
+  "episodes": {
+    "per_operator": {
+      "AALA": 2000,
+      "ASAA": 2000,
+      "CALA": 2000,
+      "DALA": 2000,
+      "FDEA": 2000,
+      "IPXA": 2000,
+      "SWAA": 2000,
+      "SWIA": 2000,
+      "VNAA": 2000,
+      "YENA": 2000
+    },
+    "total_arm_episodes": 240000
+  },
+  "arms": {
+    "frozen": {
+      "rule": "frozen",
+      "miscoding": null,
+      "k": 0,
+      "n": 10,
+      "mean_accuracy": 1.41,
+      "ci95": [
+        0.71,
+        2.24
+      ],
+      "per_operator": {
+        "AALA": 0.15,
+        "ASAA": 1.8,
+        "CALA": 1.2,
+        "DALA": 2.15,
+        "FDEA": 0.75,
+        "IPXA": 0.15,
+        "SWAA": 2.35,
+        "SWIA": 0.25,
+        "VNAA": 0.95,
+        "YENA": 4.35
+      },
+      "mean_memory_hit_rate": 0.0,
+      "mean_entries": 0.0
+    },
+    "compress-p0": {
+      "rule": "compress",
+      "miscoding": 0.0,
+      "k": 3,
+      "n": 10,
+      "mean_accuracy": 6.76,
+      "ci95": [
+        4.11,
+        9.63
+      ],
+      "per_operator": {
+        "AALA": 2.75,
+        "ASAA": 11.4,
+        "CALA": 4.4,
+        "DALA": 9.2,
+        "FDEA": 1.45,
+        "IPXA": 1.45,
+        "SWAA": 15.45,
+        "SWIA": 6.3,
+        "VNAA": 4.45,
+        "YENA": 10.75
+      },
+      "mean_memory_hit_rate": 0.995,
+      "mean_entries": 100.0
+    },
+    "compress-p0.4": {
+      "rule": "compress",
+      "miscoding": 0.4,
+      "k": 3,
+      "n": 10,
+      "mean_accuracy": 5.1,
+      "ci95": [
+        2.95,
+        7.42
+      ],
+      "per_operator": {
+        "AALA": 1.4,
+        "ASAA": 10.65,
+        "CALA": 4.6,
+        "DALA": 2.95,
+        "FDEA": 0.95,
+        "IPXA": 1.05,
+        "SWAA": 11.2,
+        "SWIA": 6.25,
+        "VNAA": 4.2,
+        "YENA": 7.8
+      },
+      "mean_memory_hit_rate": 0.992,
+      "mean_entries": 100.0
+    },
+    "rcdecay-p0": {
+      "rule": "CPD",
+      "miscoding": 0.0,
+      "k": 3,
+      "n": 10,
+      "mean_accuracy": 7.42,
+      "ci95": [
+        4.11,
+        10.89
+      ],
+      "per_operator": {
+        "AALA": 2.15,
+        "ASAA": 12.25,
+        "CALA": 4.0,
+        "DALA": 13.55,
+        "FDEA": 1.2,
+        "IPXA": 0.95,
+        "SWAA": 17.95,
+        "SWIA": 6.05,
+        "VNAA": 5.4,
+        "YENA": 10.7
+      },
+      "mean_memory_hit_rate": 0.993,
+      "mean_entries": 100.0
+    },
+    "rcdecay-p0.4": {
+      "rule": "CPD",
+      "miscoding": 0.4,
+      "k": 3,
+      "n": 10,
+      "mean_accuracy": 6.0,
+      "ci95": [
+        3.37,
+        8.96
+      ],
+      "per_operator": {
+        "AALA": 1.9,
+        "ASAA": 11.85,
+        "CALA": 4.9,
+        "DALA": 3.3,
+        "FDEA": 1.2,
+        "IPXA": 1.0,
+        "SWAA": 15.45,
+        "SWIA": 6.1,
+        "VNAA": 5.35,
+        "YENA": 9.0
+      },
+      "mean_memory_hit_rate": 0.991,
+      "mean_entries": 100.0
+    },
+    "dsupport-p0": {
+      "rule": "decayed support",
+      "miscoding": 0.0,
+      "k": 3,
+      "n": 10,
+      "mean_accuracy": 6.92,
+      "ci95": [
+        4.04,
+        10.17
+      ],
+      "per_operator": {
+        "AALA": 2.65,
+        "ASAA": 11.95,
+        "CALA": 4.5,
+        "DALA": 8.7,
+        "FDEA": 1.3,
+        "IPXA": 1.05,
+        "SWAA": 17.8,
+        "SWIA": 6.25,
+        "VNAA": 5.5,
+        "YENA": 9.55
+      },
+      "mean_memory_hit_rate": 0.993,
+      "mean_entries": 100.0
+    },
+    "dsupport-p0.4": {
+      "rule": "decayed support",
+      "miscoding": 0.4,
+      "k": 3,
+      "n": 10,
+      "mean_accuracy": 5.98,
+      "ci95": [
+        3.42,
+        8.84
+      ],
+      "per_operator": {
+        "AALA": 2.3,
+        "ASAA": 12.25,
+        "CALA": 4.6,
+        "DALA": 3.35,
+        "FDEA": 1.3,
+        "IPXA": 1.25,
+        "SWAA": 14.7,
+        "SWIA": 5.8,
+        "VNAA": 5.0,
+        "YENA": 9.25
+      },
+      "mean_memory_hit_rate": 0.991,
+      "mean_entries": 100.0
+    },
+    "compress-p0-k1": {
+      "rule": "compress",
+      "miscoding": 0.0,
+      "k": 1,
+      "n": 10,
+      "mean_accuracy": 4.11,
+      "ci95": [
+        1.8,
+        6.87
+      ],
+      "per_operator": {
+        "AALA": 1.0,
+        "ASAA": 10.85,
+        "CALA": 0.9,
+        "DALA": 3.05,
+        "FDEA": 0.3,
+        "IPXA": 1.2,
+        "SWAA": 12.8,
+        "SWIA": 5.1,
+        "VNAA": 2.1,
+        "YENA": 3.8
+      },
+      "mean_memory_hit_rate": 0.995,
+      "mean_entries": 100.0
+    },
+    "compress-p0.4-k1": {
+      "rule": "compress",
+      "miscoding": 0.4,
+      "k": 1,
+      "n": 10,
+      "mean_accuracy": 3.56,
+      "ci95": [
+        1.37,
+        6.15
+      ],
+      "per_operator": {
+        "AALA": 0.55,
+        "ASAA": 10.7,
+        "CALA": 0.7,
+        "DALA": 1.8,
+        "FDEA": 0.45,
+        "IPXA": 0.4,
+        "SWAA": 10.85,
+        "SWIA": 4.9,
+        "VNAA": 1.35,
+        "YENA": 3.9
+      },
+      "mean_memory_hit_rate": 0.992,
+      "mean_entries": 100.0
+    },
+    "rcdecay-p0-k1": {
+      "rule": "CPD",
+      "miscoding": 0.0,
+      "k": 1,
+      "n": 10,
+      "mean_accuracy": 4.58,
+      "ci95": [
+        2.07,
+        7.59
+      ],
+      "per_operator": {
+        "AALA": 0.7,
+        "ASAA": 11.65,
+        "CALA": 1.0,
+        "DALA": 3.45,
+        "FDEA": 0.4,
+        "IPXA": 1.15,
+        "SWAA": 14.3,
+        "SWIA": 5.35,
+        "VNAA": 4.65,
+        "YENA": 3.2
+      },
+      "mean_memory_hit_rate": 0.994,
+      "mean_entries": 100.0
+    },
+    "rcdecay-p0.4-k1": {
+      "rule": "CPD",
+      "miscoding": 0.4,
+      "k": 1,
+      "n": 10,
+      "mean_accuracy": 4.13,
+      "ci95": [
+        1.69,
+        7.0
+      ],
+      "per_operator": {
+        "AALA": 0.35,
+        "ASAA": 12.2,
+        "CALA": 1.1,
+        "DALA": 2.75,
+        "FDEA": 0.05,
+        "IPXA": 0.85,
+        "SWAA": 12.25,
+        "SWIA": 5.15,
+        "VNAA": 2.6,
+        "YENA": 4.0
+      },
+      "mean_memory_hit_rate": 0.992,
+      "mean_entries": 100.0
+    },
+    "dsupport-p0.4-k1": {
+      "rule": "decayed support",
+      "miscoding": 0.4,
+      "k": 1,
+      "n": 10,
+      "mean_accuracy": 4.22,
+      "ci95": [
+        1.85,
+        7.01
+      ],
+      "per_operator": {
+        "AALA": 0.95,
+        "ASAA": 11.25,
+        "CALA": 1.0,
+        "DALA": 2.95,
+        "FDEA": 0.35,
+        "IPXA": 0.65,
+        "SWAA": 12.95,
+        "SWIA": 4.75,
+        "VNAA": 4.55,
+        "YENA": 2.8
+      },
+      "mean_memory_hit_rate": 0.991,
+      "mean_entries": 100.0
+    }
+  },
+  "erosion": {
+    "compress": {
+      "n": 10,
+      "mean_rel_loss_pct": 24.2,
+      "median_rel_loss_pct": 27.5,
+      "ci95_rel": [
+        11.3,
+        38.2
+      ],
+      "mean_abs_loss_points": 1.66,
+      "signflip_p": 0.005859375,
+      "same_sign": 9
+    },
+    "CPD": {
+      "n": 10,
+      "mean_rel_loss_pct": 9.3,
+      "median_rel_loss_pct": 2.1,
+      "ci95_rel": [
+        -3.3,
+        26.4
+      ],
+      "mean_abs_loss_points": 1.42,
+      "signflip_p": 0.15234375,
+      "same_sign": 6
+    },
+    "decayed support": {
+      "n": 10,
+      "mean_rel_loss_pct": 8.8,
+      "median_rel_loss_pct": 5.2,
+      "ci95_rel": [
+        -1.9,
+        22.9
+      ],
+      "mean_abs_loss_points": 0.95,
+      "signflip_p": 0.078125,
+      "same_sign": 6
+    }
+  },
+  "interaction": {
+    "CPD": {
+      "n": 10,
+      "mean_diff_of_losses": 0.24,
+      "ci95": [
+        -0.82,
+        0.97
+      ],
+      "signflip_p": 0.720703125,
+      "same_sign": 9,
+      "per_operator": {
+        "AALA": 1.1,
+        "ASAA": 0.35,
+        "CALA": 0.7,
+        "DALA": -4.0,
+        "FDEA": 0.5,
+        "IPXA": 0.45,
+        "SWAA": 1.75,
+        "SWIA": 0.1,
+        "VNAA": 0.2,
+        "YENA": 1.25
+      }
+    },
+    "decayed support": {
+      "n": 10,
+      "mean_diff_of_losses": 0.71,
+      "ci95": [
+        0.22,
+        1.26
+      ],
+      "signflip_p": 0.025390625,
+      "same_sign": 7,
+      "per_operator": {
+        "AALA": 1.0,
+        "ASAA": 1.05,
+        "CALA": -0.1,
+        "DALA": 0.9,
+        "FDEA": 0.5,
+        "IPXA": 0.6,
+        "SWAA": 1.15,
+        "SWIA": -0.4,
+        "VNAA": -0.25,
+        "YENA": 2.65
+      }
+    }
+  },
+  "latency": {
+    "median_p50_s": 2.91,
+    "n_arms": 120
+  },
+  "batch_check": {
+    "rerun_arms": [
+      "ASAA/frozen",
+      "CALA/frozen",
+      "SWAA/compress-p0",
+      "SWAA/compress-p0-k1",
+      "SWAA/compress-p0.4",
+      "SWAA/compress-p0.4-k1",
+      "SWAA/dsupport-p0",
+      "SWAA/dsupport-p0.4",
+      "SWAA/dsupport-p0.4-k1",
+      "SWAA/frozen",
+      "SWAA/rcdecay-p0",
+      "SWAA/rcdecay-p0-k1",
+      "SWAA/rcdecay-p0.4",
+      "SWAA/rcdecay-p0.4-k1"
+    ],
+    "contrasts": [
+      {
+        "contrast": "Learning (compress, clean) - frozen",
+        "family": "core",
+        "dropped": [
+          "ASAA",
+          "CALA"
+        ],
+        "n_operators": 8,
+        "mean_diff": 5.09,
+        "ci95": [
+          2.7,
+          7.84
+        ],
+        "signflip_p": 0.0078125,
+        "same_sign": 8
+      },
+      {
+        "contrast": "CPD - frozen, $p=0.4$",
+        "family": "core",
+        "dropped": [
+          "ASAA",
+          "CALA"
+        ],
+        "n_operators": 8,
+        "mean_diff": 4.03,
+        "ci95": [
+          1.69,
+          6.98
+        ],
+        "signflip_p": 0.0078125,
+        "same_sign": 8
+      },
+      {
+        "contrast": "Decayed support - frozen, $p=0.4$",
+        "family": "core",
+        "dropped": [
+          "ASAA",
+          "CALA"
+        ],
+        "n_operators": 8,
+        "mean_diff": 3.98,
+        "ci95": [
+          1.81,
+          6.69
+        ],
+        "signflip_p": 0.0078125,
+        "same_sign": 8
+      }
+    ]
+  },
+  "contrasts": {
+    "core": [
+      {
+        "contrast": "Learning (compress, clean) - frozen",
+        "a": "compress-p0",
+        "b": "frozen",
+        "n_operators": 10,
+        "mean_diff": 5.35,
+        "ci95": [
+          3.2,
+          7.74
+        ],
+        "signflip_p": 0.001953125,
+        "same_sign": 10,
+        "gee": {
+          "odds_ratio": 5.069418963046068,
+          "or_ci": [
+            3.4663445228976384,
+            7.4138645057151935
+          ],
+          "p": 5.785867977768044e-17
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.75,
+            "b": 0.15,
+            "diff": 2.6
+          },
+          "ASAA": {
+            "a": 11.4,
+            "b": 1.8,
+            "diff": 9.6
+          },
+          "CALA": {
+            "a": 4.4,
+            "b": 1.2,
+            "diff": 3.2
+          },
+          "DALA": {
+            "a": 9.2,
+            "b": 2.15,
+            "diff": 7.05
+          },
+          "FDEA": {
+            "a": 1.45,
+            "b": 0.75,
+            "diff": 0.7
+          },
+          "IPXA": {
+            "a": 1.45,
+            "b": 0.15,
+            "diff": 1.3
+          },
+          "SWAA": {
+            "a": 15.45,
+            "b": 2.35,
+            "diff": 13.1
+          },
+          "SWIA": {
+            "a": 6.3,
+            "b": 0.25,
+            "diff": 6.05
+          },
+          "VNAA": {
+            "a": 4.45,
+            "b": 0.95,
+            "diff": 3.5
+          },
+          "YENA": {
+            "a": 10.75,
+            "b": 4.35,
+            "diff": 6.4
+          }
+        },
+        "holm_p": 0.0078
+      },
+      {
+        "contrast": "Miscoding: compress $p=0.4$ - clean",
+        "a": "compress-p0.4",
+        "b": "compress-p0",
+        "n_operators": 10,
+        "mean_diff": -1.66,
+        "ci95": [
+          -3.01,
+          -0.53
+        ],
+        "signflip_p": 0.005859375,
+        "same_sign": 9,
+        "gee": {
+          "odds_ratio": 0.7420069706437499,
+          "or_ci": [
+            0.6042926426862105,
+            0.9111054902745357
+          ],
+          "p": 0.004389259414052881
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 1.4,
+            "b": 2.75,
+            "diff": -1.35
+          },
+          "ASAA": {
+            "a": 10.65,
+            "b": 11.4,
+            "diff": -0.75
+          },
+          "CALA": {
+            "a": 4.6,
+            "b": 4.4,
+            "diff": 0.2
+          },
+          "DALA": {
+            "a": 2.95,
+            "b": 9.2,
+            "diff": -6.25
+          },
+          "FDEA": {
+            "a": 0.95,
+            "b": 1.45,
+            "diff": -0.5
+          },
+          "IPXA": {
+            "a": 1.05,
+            "b": 1.45,
+            "diff": -0.4
+          },
+          "SWAA": {
+            "a": 11.2,
+            "b": 15.45,
+            "diff": -4.25
+          },
+          "SWIA": {
+            "a": 6.25,
+            "b": 6.3,
+            "diff": -0.05
+          },
+          "VNAA": {
+            "a": 4.2,
+            "b": 4.45,
+            "diff": -0.25
+          },
+          "YENA": {
+            "a": 7.8,
+            "b": 10.75,
+            "diff": -2.95
+          }
+        },
+        "holm_p": 0.0078
+      },
+      {
+        "contrast": "CPD - frozen, $p=0.4$",
+        "a": "rcdecay-p0.4",
+        "b": "frozen",
+        "n_operators": 10,
+        "mean_diff": 4.59,
+        "ci95": [
+          2.34,
+          7.19
+        ],
+        "signflip_p": 0.001953125,
+        "same_sign": 10,
+        "gee": {
+          "odds_ratio": 4.46706234186515,
+          "or_ci": [
+            2.758963314656573,
+            7.2326608549319
+          ],
+          "p": 1.1451110928486157e-09
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 1.9,
+            "b": 0.15,
+            "diff": 1.75
+          },
+          "ASAA": {
+            "a": 11.85,
+            "b": 1.8,
+            "diff": 10.05
+          },
+          "CALA": {
+            "a": 4.9,
+            "b": 1.2,
+            "diff": 3.7
+          },
+          "DALA": {
+            "a": 3.3,
+            "b": 2.15,
+            "diff": 1.15
+          },
+          "FDEA": {
+            "a": 1.2,
+            "b": 0.75,
+            "diff": 0.45
+          },
+          "IPXA": {
+            "a": 1.0,
+            "b": 0.15,
+            "diff": 0.85
+          },
+          "SWAA": {
+            "a": 15.45,
+            "b": 2.35,
+            "diff": 13.1
+          },
+          "SWIA": {
+            "a": 6.1,
+            "b": 0.25,
+            "diff": 5.85
+          },
+          "VNAA": {
+            "a": 5.35,
+            "b": 0.95,
+            "diff": 4.4
+          },
+          "YENA": {
+            "a": 9.0,
+            "b": 4.35,
+            "diff": 4.65
+          }
+        },
+        "holm_p": 0.0078
+      },
+      {
+        "contrast": "Decayed support - frozen, $p=0.4$",
+        "a": "dsupport-p0.4",
+        "b": "frozen",
+        "n_operators": 10,
+        "mean_diff": 4.57,
+        "ci95": [
+          2.4,
+          7.06
+        ],
+        "signflip_p": 0.001953125,
+        "same_sign": 10,
+        "gee": {
+          "odds_ratio": 4.447282229078223,
+          "or_ci": [
+            2.7869119272806544,
+            7.096858365514901
+          ],
+          "p": 3.89368151722395e-10
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.3,
+            "b": 0.15,
+            "diff": 2.15
+          },
+          "ASAA": {
+            "a": 12.25,
+            "b": 1.8,
+            "diff": 10.45
+          },
+          "CALA": {
+            "a": 4.6,
+            "b": 1.2,
+            "diff": 3.4
+          },
+          "DALA": {
+            "a": 3.35,
+            "b": 2.15,
+            "diff": 1.2
+          },
+          "FDEA": {
+            "a": 1.3,
+            "b": 0.75,
+            "diff": 0.55
+          },
+          "IPXA": {
+            "a": 1.25,
+            "b": 0.15,
+            "diff": 1.1
+          },
+          "SWAA": {
+            "a": 14.7,
+            "b": 2.35,
+            "diff": 12.35
+          },
+          "SWIA": {
+            "a": 5.8,
+            "b": 0.25,
+            "diff": 5.55
+          },
+          "VNAA": {
+            "a": 5.0,
+            "b": 0.95,
+            "diff": 4.05
+          },
+          "YENA": {
+            "a": 9.25,
+            "b": 4.35,
+            "diff": 4.9
+          }
+        },
+        "holm_p": 0.0078
+      }
+    ],
+    "rules": [
+      {
+        "contrast": "CPD - compress, clean",
+        "a": "rcdecay-p0",
+        "b": "compress-p0",
+        "n_operators": 10,
+        "mean_diff": 0.66,
+        "ci95": [
+          -0.18,
+          1.71
+        ],
+        "signflip_p": 0.28515625,
+        "same_sign": 4,
+        "gee": {
+          "odds_ratio": 1.1054581292879888,
+          "or_ci": [
+            0.9809338802189237,
+            1.2457900580782946
+          ],
+          "p": 0.10012239979625942
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.15,
+            "b": 2.75,
+            "diff": -0.6
+          },
+          "ASAA": {
+            "a": 12.25,
+            "b": 11.4,
+            "diff": 0.85
+          },
+          "CALA": {
+            "a": 4.0,
+            "b": 4.4,
+            "diff": -0.4
+          },
+          "DALA": {
+            "a": 13.55,
+            "b": 9.2,
+            "diff": 4.35
+          },
+          "FDEA": {
+            "a": 1.2,
+            "b": 1.45,
+            "diff": -0.25
+          },
+          "IPXA": {
+            "a": 0.95,
+            "b": 1.45,
+            "diff": -0.5
+          },
+          "SWAA": {
+            "a": 17.95,
+            "b": 15.45,
+            "diff": 2.5
+          },
+          "SWIA": {
+            "a": 6.05,
+            "b": 6.3,
+            "diff": -0.25
+          },
+          "VNAA": {
+            "a": 5.4,
+            "b": 4.45,
+            "diff": 0.95
+          },
+          "YENA": {
+            "a": 10.7,
+            "b": 10.75,
+            "diff": -0.05
+          }
+        },
+        "holm_p": 0.8555
+      },
+      {
+        "contrast": "CPD - compress, $p=0.4$",
+        "a": "rcdecay-p0.4",
+        "b": "compress-p0.4",
+        "n_operators": 10,
+        "mean_diff": 0.9,
+        "ci95": [
+          0.3,
+          1.75
+        ],
+        "signflip_p": 0.0078125,
+        "same_sign": 8,
+        "gee": {
+          "odds_ratio": 1.1875607716441814,
+          "or_ci": [
+            1.0763628179686415,
+            1.3102464734054116
+          ],
+          "p": 0.0006103096184300342
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 1.9,
+            "b": 1.4,
+            "diff": 0.5
+          },
+          "ASAA": {
+            "a": 11.85,
+            "b": 10.65,
+            "diff": 1.2
+          },
+          "CALA": {
+            "a": 4.9,
+            "b": 4.6,
+            "diff": 0.3
+          },
+          "DALA": {
+            "a": 3.3,
+            "b": 2.95,
+            "diff": 0.35
+          },
+          "FDEA": {
+            "a": 1.2,
+            "b": 0.95,
+            "diff": 0.25
+          },
+          "IPXA": {
+            "a": 1.0,
+            "b": 1.05,
+            "diff": -0.05
+          },
+          "SWAA": {
+            "a": 15.45,
+            "b": 11.2,
+            "diff": 4.25
+          },
+          "SWIA": {
+            "a": 6.1,
+            "b": 6.25,
+            "diff": -0.15
+          },
+          "VNAA": {
+            "a": 5.35,
+            "b": 4.2,
+            "diff": 1.15
+          },
+          "YENA": {
+            "a": 9.0,
+            "b": 7.8,
+            "diff": 1.2
+          }
+        },
+        "holm_p": 0.0391
+      },
+      {
+        "contrast": "Decayed support - compress, clean",
+        "a": "dsupport-p0",
+        "b": "compress-p0",
+        "n_operators": 10,
+        "mean_diff": 0.17,
+        "ci95": [
+          -0.36,
+          0.77
+        ],
+        "signflip_p": 0.671875,
+        "same_sign": 4,
+        "gee": {
+          "odds_ratio": 1.0262243180485606,
+          "or_ci": [
+            0.9423817596360481,
+            1.1175262468587668
+          ],
+          "p": 0.5516570227675489
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.65,
+            "b": 2.75,
+            "diff": -0.1
+          },
+          "ASAA": {
+            "a": 11.95,
+            "b": 11.4,
+            "diff": 0.55
+          },
+          "CALA": {
+            "a": 4.5,
+            "b": 4.4,
+            "diff": 0.1
+          },
+          "DALA": {
+            "a": 8.7,
+            "b": 9.2,
+            "diff": -0.5
+          },
+          "FDEA": {
+            "a": 1.3,
+            "b": 1.45,
+            "diff": -0.15
+          },
+          "IPXA": {
+            "a": 1.05,
+            "b": 1.45,
+            "diff": -0.4
+          },
+          "SWAA": {
+            "a": 17.8,
+            "b": 15.45,
+            "diff": 2.35
+          },
+          "SWIA": {
+            "a": 6.25,
+            "b": 6.3,
+            "diff": -0.05
+          },
+          "VNAA": {
+            "a": 5.5,
+            "b": 4.45,
+            "diff": 1.05
+          },
+          "YENA": {
+            "a": 9.55,
+            "b": 10.75,
+            "diff": -1.2
+          }
+        },
+        "holm_p": 1.0
+      },
+      {
+        "contrast": "Decayed support - compress, $p=0.4$",
+        "a": "dsupport-p0.4",
+        "b": "compress-p0.4",
+        "n_operators": 10,
+        "mean_diff": 0.88,
+        "ci95": [
+          0.29,
+          1.6
+        ],
+        "signflip_p": 0.01953125,
+        "same_sign": 8,
+        "gee": {
+          "odds_ratio": 1.182302262986052,
+          "or_ci": [
+            1.08483493355923,
+            1.2885265747073404
+          ],
+          "p": 0.00013620737455787628
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.3,
+            "b": 1.4,
+            "diff": 0.9
+          },
+          "ASAA": {
+            "a": 12.25,
+            "b": 10.65,
+            "diff": 1.6
+          },
+          "CALA": {
+            "a": 4.6,
+            "b": 4.6,
+            "diff": 0.0
+          },
+          "DALA": {
+            "a": 3.35,
+            "b": 2.95,
+            "diff": 0.4
+          },
+          "FDEA": {
+            "a": 1.3,
+            "b": 0.95,
+            "diff": 0.35
+          },
+          "IPXA": {
+            "a": 1.25,
+            "b": 1.05,
+            "diff": 0.2
+          },
+          "SWAA": {
+            "a": 14.7,
+            "b": 11.2,
+            "diff": 3.5
+          },
+          "SWIA": {
+            "a": 5.8,
+            "b": 6.25,
+            "diff": -0.45
+          },
+          "VNAA": {
+            "a": 5.0,
+            "b": 4.2,
+            "diff": 0.8
+          },
+          "YENA": {
+            "a": 9.25,
+            "b": 7.8,
+            "diff": 1.45
+          }
+        },
+        "holm_p": 0.0781
+      },
+      {
+        "contrast": "Decayed support - CPD, $p=0.4$",
+        "a": "dsupport-p0.4",
+        "b": "rcdecay-p0.4",
+        "n_operators": 10,
+        "mean_diff": -0.02,
+        "ci95": [
+          -0.25,
+          0.19
+        ],
+        "signflip_p": 0.890625,
+        "same_sign": 4,
+        "gee": {
+          "odds_ratio": 0.9955720087900958,
+          "or_ci": [
+            0.9572929903274304,
+            1.0353816801137665
+          ],
+          "p": 0.8244368125714167
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.3,
+            "b": 1.9,
+            "diff": 0.4
+          },
+          "ASAA": {
+            "a": 12.25,
+            "b": 11.85,
+            "diff": 0.4
+          },
+          "CALA": {
+            "a": 4.6,
+            "b": 4.9,
+            "diff": -0.3
+          },
+          "DALA": {
+            "a": 3.35,
+            "b": 3.3,
+            "diff": 0.05
+          },
+          "FDEA": {
+            "a": 1.3,
+            "b": 1.2,
+            "diff": 0.1
+          },
+          "IPXA": {
+            "a": 1.25,
+            "b": 1.0,
+            "diff": 0.25
+          },
+          "SWAA": {
+            "a": 14.7,
+            "b": 15.45,
+            "diff": -0.75
+          },
+          "SWIA": {
+            "a": 5.8,
+            "b": 6.1,
+            "diff": -0.3
+          },
+          "VNAA": {
+            "a": 5.0,
+            "b": 5.35,
+            "diff": -0.35
+          },
+          "YENA": {
+            "a": 9.25,
+            "b": 9.0,
+            "diff": 0.25
+          }
+        },
+        "holm_p": 1.0
+      }
+    ],
+    "depth": [
+      {
+        "contrast": "compress: $k=3$ - $k=1$, $p=0.4$",
+        "a": "compress-p0.4",
+        "b": "compress-p0.4-k1",
+        "n_operators": 10,
+        "mean_diff": 1.54,
+        "ci95": [
+          0.75,
+          2.46
+        ],
+        "signflip_p": 0.00390625,
+        "same_sign": 9,
+        "gee": {
+          "odds_ratio": 1.4573357543012808,
+          "or_ci": [
+            1.061037683293633,
+            2.0016513401976246
+          ],
+          "p": 0.020025848364610768
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 1.4,
+            "b": 0.55,
+            "diff": 0.85
+          },
+          "ASAA": {
+            "a": 10.65,
+            "b": 10.7,
+            "diff": -0.05
+          },
+          "CALA": {
+            "a": 4.6,
+            "b": 0.7,
+            "diff": 3.9
+          },
+          "DALA": {
+            "a": 2.95,
+            "b": 1.8,
+            "diff": 1.15
+          },
+          "FDEA": {
+            "a": 0.95,
+            "b": 0.45,
+            "diff": 0.5
+          },
+          "IPXA": {
+            "a": 1.05,
+            "b": 0.4,
+            "diff": 0.65
+          },
+          "SWAA": {
+            "a": 11.2,
+            "b": 10.85,
+            "diff": 0.35
+          },
+          "SWIA": {
+            "a": 6.25,
+            "b": 4.9,
+            "diff": 1.35
+          },
+          "VNAA": {
+            "a": 4.2,
+            "b": 1.35,
+            "diff": 2.85
+          },
+          "YENA": {
+            "a": 7.8,
+            "b": 3.9,
+            "diff": 3.9
+          }
+        },
+        "holm_p": 0.0156
+      },
+      {
+        "contrast": "CPD: $k=3$ - $k=1$, $p=0.4$",
+        "a": "rcdecay-p0.4",
+        "b": "rcdecay-p0.4-k1",
+        "n_operators": 10,
+        "mean_diff": 1.88,
+        "ci95": [
+          0.88,
+          2.94
+        ],
+        "signflip_p": 0.005859375,
+        "same_sign": 9,
+        "gee": {
+          "odds_ratio": 1.4829992631372921,
+          "or_ci": [
+            1.1220577822120938,
+            1.9600477349124943
+          ],
+          "p": 0.0056181676945858145
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 1.9,
+            "b": 0.35,
+            "diff": 1.55
+          },
+          "ASAA": {
+            "a": 11.85,
+            "b": 12.2,
+            "diff": -0.35
+          },
+          "CALA": {
+            "a": 4.9,
+            "b": 1.1,
+            "diff": 3.8
+          },
+          "DALA": {
+            "a": 3.3,
+            "b": 2.75,
+            "diff": 0.55
+          },
+          "FDEA": {
+            "a": 1.2,
+            "b": 0.05,
+            "diff": 1.15
+          },
+          "IPXA": {
+            "a": 1.0,
+            "b": 0.85,
+            "diff": 0.15
+          },
+          "SWAA": {
+            "a": 15.45,
+            "b": 12.25,
+            "diff": 3.2
+          },
+          "SWIA": {
+            "a": 6.1,
+            "b": 5.15,
+            "diff": 0.95
+          },
+          "VNAA": {
+            "a": 5.35,
+            "b": 2.6,
+            "diff": 2.75
+          },
+          "YENA": {
+            "a": 9.0,
+            "b": 4.0,
+            "diff": 5.0
+          }
+        },
+        "holm_p": 0.0176
+      },
+      {
+        "contrast": "Decayed support: $k=3$ - $k=1$, $p=0.4$",
+        "a": "dsupport-p0.4",
+        "b": "dsupport-p0.4-k1",
+        "n_operators": 10,
+        "mean_diff": 1.76,
+        "ci95": [
+          0.83,
+          3.04
+        ],
+        "signflip_p": 0.001953125,
+        "same_sign": 10,
+        "gee": {
+          "odds_ratio": 1.443588184827306,
+          "or_ci": [
+            1.087287486945653,
+            1.9166475034372947
+          ],
+          "p": 0.011128608273916303
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 2.3,
+            "b": 0.95,
+            "diff": 1.35
+          },
+          "ASAA": {
+            "a": 12.25,
+            "b": 11.25,
+            "diff": 1.0
+          },
+          "CALA": {
+            "a": 4.6,
+            "b": 1.0,
+            "diff": 3.6
+          },
+          "DALA": {
+            "a": 3.35,
+            "b": 2.95,
+            "diff": 0.4
+          },
+          "FDEA": {
+            "a": 1.3,
+            "b": 0.35,
+            "diff": 0.95
+          },
+          "IPXA": {
+            "a": 1.25,
+            "b": 0.65,
+            "diff": 0.6
+          },
+          "SWAA": {
+            "a": 14.7,
+            "b": 12.95,
+            "diff": 1.75
+          },
+          "SWIA": {
+            "a": 5.8,
+            "b": 4.75,
+            "diff": 1.05
+          },
+          "VNAA": {
+            "a": 5.0,
+            "b": 4.55,
+            "diff": 0.45
+          },
+          "YENA": {
+            "a": 9.25,
+            "b": 2.8,
+            "diff": 6.45
+          }
+        },
+        "holm_p": 0.0098
+      },
+      {
+        "contrast": "CPD - compress at $k=1$, $p=0.4$",
+        "a": "rcdecay-p0.4-k1",
+        "b": "compress-p0.4-k1",
+        "n_operators": 10,
+        "mean_diff": 0.57,
+        "ci95": [
+          0.18,
+          0.97
+        ],
+        "signflip_p": 0.03125,
+        "same_sign": 8,
+        "gee": {
+          "odds_ratio": 1.16700986705947,
+          "or_ci": [
+            1.0764729646224371,
+            1.265161387765869
+          ],
+          "p": 0.00017792541209522917
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 0.35,
+            "b": 0.55,
+            "diff": -0.2
+          },
+          "ASAA": {
+            "a": 12.2,
+            "b": 10.7,
+            "diff": 1.5
+          },
+          "CALA": {
+            "a": 1.1,
+            "b": 0.7,
+            "diff": 0.4
+          },
+          "DALA": {
+            "a": 2.75,
+            "b": 1.8,
+            "diff": 0.95
+          },
+          "FDEA": {
+            "a": 0.05,
+            "b": 0.45,
+            "diff": -0.4
+          },
+          "IPXA": {
+            "a": 0.85,
+            "b": 0.4,
+            "diff": 0.45
+          },
+          "SWAA": {
+            "a": 12.25,
+            "b": 10.85,
+            "diff": 1.4
+          },
+          "SWIA": {
+            "a": 5.15,
+            "b": 4.9,
+            "diff": 0.25
+          },
+          "VNAA": {
+            "a": 2.6,
+            "b": 1.35,
+            "diff": 1.25
+          },
+          "YENA": {
+            "a": 4.0,
+            "b": 3.9,
+            "diff": 0.1
+          }
+        },
+        "holm_p": 0.0625
+      },
+      {
+        "contrast": "Decayed support - compress at $k=1$, $p=0.4$",
+        "a": "dsupport-p0.4-k1",
+        "b": "compress-p0.4-k1",
+        "n_operators": 10,
+        "mean_diff": 0.66,
+        "ci95": [
+          -0.01,
+          1.41
+        ],
+        "signflip_p": 0.126953125,
+        "same_sign": 7,
+        "gee": {
+          "odds_ratio": 1.1935615560943327,
+          "or_ci": [
+            0.9847597815154422,
+            1.4466362405601407
+          ],
+          "p": 0.07131977943110146
+        },
+        "per_operator": {
+          "AALA": {
+            "a": 0.95,
+            "b": 0.55,
+            "diff": 0.4
+          },
+          "ASAA": {
+            "a": 11.25,
+            "b": 10.7,
+            "diff": 0.55
+          },
+          "CALA": {
+            "a": 1.0,
+            "b": 0.7,
+            "diff": 0.3
+          },
+          "DALA": {
+            "a": 2.95,
+            "b": 1.8,
+            "diff": 1.15
+          },
+          "FDEA": {
+            "a": 0.35,
+            "b": 0.45,
+            "diff": -0.1
+          },
+          "IPXA": {
+            "a": 0.65,
+            "b": 0.4,
+            "diff": 0.25
+          },
+          "SWAA": {
+            "a": 12.95,
+            "b": 10.85,
+            "diff": 2.1
+          },
+          "SWIA": {
+            "a": 4.75,
+            "b": 4.9,
+            "diff": -0.15
+          },
+          "VNAA": {
+            "a": 4.55,
+            "b": 1.35,
+            "diff": 3.2
+          },
+          "YENA": {
+            "a": 2.8,
+            "b": 3.9,
+            "diff": -1.1
+          }
+        },
+        "holm_p": 0.127
+      }
+    ]
+  }
+}

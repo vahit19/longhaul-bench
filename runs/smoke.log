@@ -1,0 +1,43 @@
+[2/4] probe=0% mem={'entries': 2, 'bytes': 365, 'evictions': 0} rss=728MB
+[4/4] probe=0% mem={'entries': 4, 'bytes': 729, 'evictions': 0} rss=910MB
+{
+  "operator": "reflect",
+  "policy": "rcpost_decay",
+  "budget": 100,
+  "feedback_noise": 0.4,
+  "episodes": 4,
+  "extended": {
+    "k": 3,
+    "support_weight": 2.0,
+    "p_hat": 0.2,
+    "noise_model": "iid",
+    "delay": 0,
+    "tau": 1000.0,
+    "lam": 0.999,
+    "defense": "none",
+    "quarantine": 2
+  },
+  "exact_accuracy": 0,
+  "memory_hit_rate": 0.5,
+  "final_memory": {
+    "entries": 4,
+    "bytes": 729,
+    "evictions": 0
+  },
+  "gate_stats": {
+    "write_rejections": 0,
+    "read_filtered": 0
+  },
+  "peak_system_rss_mb": 852,
+  "latency_p50_s": 0.31,
+  "probe_curve": [
+    {
+      "after_episode": 2,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 4,
+      "probe_exact": 0
+    }
+  ]
+}

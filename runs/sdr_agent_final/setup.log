@@ -1,0 +1,1290 @@
++ cd /workspace
++ RESULT_NAME=sdr_agent_results
++ mkdir -p /workspace/lh/runs/sdr_agent
++ apt-get update -qq
++ apt-get install -y -qq cmake git
+debconf: delaying package configuration, since apt-utils is not installed
++ pip install -q psutil==7.2.2 huggingface_hub cmake==3.31.6
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
++ cat
++ python3 -c 'import torch,sys; torch.zeros(1).cuda(); sys.exit(0 if torch.cuda.is_available() else 1)'
++ python3 -
+Exception ignored in: <function BaseFileLock.__del__ at 0x79c4c57447c0>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0x79c4c57447c0>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
++ rm -rf lh/agents lh/scripts
++ mkdir -p lh
++ tar xzf bundle/lh_sdr_pod.tgz --no-same-owner -C lh
++ '[' '!' -d lh/runs/sdr_agent/AALA ']'
++ python3 -
+Exception ignored in: <function BaseFileLock.__del__ at 0x70b6af633880>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0x70b6af633880>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0x70b6af633880>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+++ python3 -c 'import cmake,os; print(os.path.join(cmake.CMAKE_BIN_DIR, '\''cmake'\''))'
++ CMK=/usr/local/lib/python3.11/dist-packages/cmake/data/bin/cmake
+++ nvidia-smi --query-gpu=compute_cap --format=csv,noheader
+++ tr -d .
+++ head -1
++ ARCH=89
++ '[' '!' -x llama.cpp/build/bin/llama-server ']'
++ '[' -d llama.cpp ']'
++ git clone -q --depth 1 --branch b9918 https://github.com/ggml-org/llama.cpp
+Note: switching to '0512ef1e5a7f76297c72beae1383b70632048008'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ rm -rf llama.cpp/build
++ mkdir -p llama.cpp/tools/ui/dist
++ curl -sL https://github.com/ggml-org/llama.cpp/releases/download/b9918/llama-b9918-ui.tar.gz
++ tar xz --no-same-owner --strip-components=1 -C llama.cpp/tools/ui/dist
++ /usr/local/lib/python3.11/dist-packages/cmake/data/bin/cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release
+CMAKE_BUILD_TYPE=Release
+CMake Warning at vendor/cpp-httplib/CMakeLists.txt:152 (message):
+  OpenSSL not found, HTTPS support disabled
+
+
++ /usr/local/lib/python3.11/dist-packages/cmake/data/bin/cmake --build llama.cpp/build --target llama-server -j 16
++ mkdir -p models lh/runs/sdr_agent
++ '[' -f models/qwen.gguf ']'
++ curl -sL -o models/qwen.gguf https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf
++ P=lh/runs/sdr_agent/provenance.txt
++ llama.cpp/build/bin/llama-server --version
++ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
++ S=llama.cpp/build/bin/llama-server
++ NP=12
++ CTX=393216
++ echo 'llama-server -np 12 -c 393216 (32768 tokens per slot)'
++ nohup llama.cpp/build/bin/llama-server -m models/qwen.gguf --port 8080 -ngl 99 -np 12 -c 393216 --host 127.0.0.1
+++ seq 1 120
++ for i in $(seq 1 120)
++ curl -s localhost:8080/health
++ grep -q ok
++ sleep 5
++ for i in $(seq 1 120)
++ curl -s localhost:8080/health
++ grep -q ok
++ break
++ curl -s localhost:8080/health
++ grep -q ok
++ grep -q SHA_MISMATCH lh/runs/sdr_agent/provenance.txt
++ grep -q 'no usable GPU' /workspace/srv_qwen.log
++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
++ '[' 16218 -gt 1500 ']'
++ cd /workspace/lh
++ python3 agents/longrun.py --world runs/sdr_agent_plants/AALA/world.json --episodes runs/sdr_agent_plants/AALA/episodes.jsonl --operator reflect --policy rcpost_decay --p-hat 0.2 --tau 1000 --feedback-noise 0.4 --limit 4 --probe-every 2 --probe-size 1 --endpoint http://127.0.0.1:8080 --out /workspace/smoke
++ cd /workspace
++ UP=6386
++ cd /workspace/lh
++ python3 scripts/sdr_campaign.py --jobs 12 --tiers 1,2,3,4
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:   2%|▏         |  539kB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   2%|▏         |  539kB / 28.5MB            [A[AProcessing Files (0 / 1)      :   2%|▏         |  539kB / 28.5MB, 52.5kB/s  
+New Data Upload               :   2%|▏         |  539kB / 28.5MB, 52.5kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:   2%|▏         |  539kB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   2%|▏         |  539kB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   2%|▏         |  539kB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   4%|▍         | 1.08MB / 28.5MB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 1.08MB / 28.5MB,  102kB/s  
+New Data Upload               :   4%|▍         | 1.08MB / 28.5MB,  102kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:   4%|▍         | 1.08MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   6%|▌         | 1.62MB / 28.5MB            [A[AProcessing Files (0 / 1)      :   6%|▌         | 1.62MB / 28.5MB,  152kB/s  
+New Data Upload               :   6%|▌         | 1.62MB / 28.5MB,  152kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  15%|█▌        | 4.32MB / 28.5MB            [A[AProcessing Files (0 / 1)      :  15%|█▌        | 4.32MB / 28.5MB,  408kB/s  
+New Data Upload               :  15%|█▌        | 4.32MB / 28.5MB,  408kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  32%|███▏      | 9.17MB / 28.5MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      | 9.17MB / 28.5MB,  867kB/s  
+New Data Upload               :  32%|███▏      | 9.17MB / 28.5MB,  867kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  76%|███████▌  | 21.6MB / 28.5MB            [A[AProcessing Files (0 / 1)      :  76%|███████▌  | 21.6MB / 28.5MB, 2.04MB/s  
+New Data Upload               :  76%|███████▌  | 21.6MB / 28.5MB, 2.04MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 28.5MB / 28.5MB, 2.67MB/s  
+New Data Upload               : 100%|█████████▉| 28.5MB / 28.5MB, 2.67MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 28.5MB / 28.5MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 28.5MB / 28.5MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 28.5MB / 28.5MB, 2.17MB/s  
+New Data Upload               : 100%|██████████| 28.5MB / 28.5MB, 2.17MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 28.5MB / 28.5MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 28.5MB / 28.5MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 28.5MB / 28.5MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 28.5MB / 28.5MB, 2.13MB/s  
+New Data Upload               : 100%|██████████| 28.5MB / 28.5MB, 2.13MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 28.5MB / 28.5MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        | 3.81MB / 30.3MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 3.81MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▍        | 4.35MB / 30.3MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        | 4.35MB / 30.3MB,  397kB/s  
+New Data Upload               :   2%|▏         |  540kB / 26.4MB, 52.4kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▍        | 4.35MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▍        | 4.35MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▍        | 4.35MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  16%|█▌        | 4.89MB / 30.3MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        | 4.89MB / 30.3MB,  434kB/s  
+New Data Upload               :   4%|▍         | 1.08MB / 26.4MB,  102kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  16%|█▌        | 4.89MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  22%|██▏       | 6.51MB / 30.3MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       | 6.51MB / 30.3MB,  580kB/s  
+New Data Upload               :  10%|█         | 2.70MB / 26.4MB,  255kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  34%|███▍      | 10.3MB / 30.3MB            [A[AProcessing Files (0 / 1)      :  34%|███▍      | 10.3MB / 30.3MB,  934kB/s  
+New Data Upload               :  24%|██▍       | 6.48MB / 26.4MB,  612kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  59%|█████▉    | 17.8MB / 30.3MB            [A[AProcessing Files (0 / 1)      :  59%|█████▉    | 17.8MB / 30.3MB, 1.64MB/s  
+New Data Upload               :  53%|█████▎    | 14.0MB / 26.4MB, 1.32MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 30.3MB / 30.3MB, 2.80MB/s  
+New Data Upload               : 100%|█████████▉| 26.4MB / 26.4MB, 2.49MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 30.3MB / 30.3MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 30.3MB / 30.3MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 30.3MB / 30.3MB, 2.32MB/s  
+New Data Upload               : 100%|██████████| 26.4MB / 26.4MB, 2.06MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 30.3MB / 30.3MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 30.3MB / 30.3MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 30.3MB / 30.3MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 30.3MB / 30.3MB, 2.27MB/s  
+New Data Upload               : 100%|██████████| 26.4MB / 26.4MB, 2.01MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 30.3MB / 30.3MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        | 3.81MB / 32.1MB,  376kB/s  
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 3.81MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▎        | 4.35MB / 32.1MB            [A[AProcessing Files (0 / 1)      :  14%|█▎        | 4.35MB / 32.1MB,  403kB/s  
+New Data Upload               :   2%|▏         |  539kB / 28.3MB, 52.2kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▎        | 4.35MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▎        | 4.35MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▎        | 4.35MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  19%|█▊        | 5.97MB / 32.1MB            [A[AProcessing Files (0 / 1)      :  19%|█▊        | 5.97MB / 32.1MB,  543kB/s  
+New Data Upload               :   8%|▊         | 2.16MB / 28.3MB,  205kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  25%|██▌       | 8.13MB / 32.1MB            [A[AProcessing Files (0 / 1)      :  25%|██▌       | 8.13MB / 32.1MB,  744kB/s  
+New Data Upload               :  15%|█▌        | 4.31MB / 28.3MB,  409kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  42%|████▏     | 13.5MB / 32.1MB            [A[AProcessing Files (0 / 1)      :  42%|████▏     | 13.5MB / 32.1MB, 1.25MB/s  
+New Data Upload               :  34%|███▍      | 9.71MB / 28.3MB,  919kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  77%|███████▋  | 24.8MB / 32.1MB            [A[AProcessing Files (0 / 1)      :  77%|███████▋  | 24.8MB / 32.1MB, 2.31MB/s  
+New Data Upload               :  74%|███████▍  | 21.0MB / 28.3MB, 1.99MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 32.1MB / 32.1MB, 2.98MB/s  
+New Data Upload               : 100%|█████████▉| 28.3MB / 28.3MB, 2.66MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 32.1MB / 32.1MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 32.1MB / 32.1MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 32.1MB / 32.1MB, 2.52MB/s  
+New Data Upload               : 100%|██████████| 28.3MB / 28.3MB, 2.24MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 32.1MB / 32.1MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 32.1MB / 32.1MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 32.1MB / 32.1MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 32.1MB / 32.1MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 32.1MB / 32.1MB, 2.44MB/s  
+New Data Upload               : 100%|██████████| 28.3MB / 28.3MB, 2.18MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 32.1MB / 32.1MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  11%|█         | 3.81MB / 34.0MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 4.35MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        | 4.35MB / 34.0MB,  377kB/s  
+New Data Upload               :   2%|▏         |  539kB / 30.1MB, 51.5kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 4.35MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 4.35MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 4.35MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▍        | 4.89MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        | 4.89MB / 34.0MB,  414kB/s  
+New Data Upload               :   4%|▎         | 1.08MB / 30.1MB,  100kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  16%|█▌        | 5.43MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        | 5.43MB / 34.0MB,  460kB/s  
+New Data Upload               :   5%|▌         | 1.62MB / 30.1MB,  150kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  19%|█▉        | 6.51MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  19%|█▉        | 6.51MB / 34.0MB,  557kB/s  
+New Data Upload               :   9%|▉         | 2.70MB / 30.1MB,  250kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  26%|██▌       | 8.66MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  26%|██▌       | 8.66MB / 34.0MB,  754kB/s  
+New Data Upload               :  16%|█▌        | 4.85MB / 30.1MB,  450kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  53%|█████▎    | 17.8MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  53%|█████▎    | 17.8MB / 34.0MB, 1.60MB/s  
+New Data Upload               :  47%|████▋     | 14.0MB / 30.1MB, 1.30MB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  80%|███████▉  | 27.0MB / 34.0MB            [A[AProcessing Files (0 / 1)      :  80%|███████▉  | 27.0MB / 34.0MB, 2.44MB/s  
+New Data Upload               :  77%|███████▋  | 23.2MB / 30.1MB, 2.15MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 34.0MB / 34.0MB, 3.07MB/s  
+New Data Upload               : 100%|█████████▉| 30.1MB / 30.1MB, 2.77MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 34.0MB / 34.0MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 34.0MB / 34.0MB, 2.51MB/s  
+New Data Upload               : 100%|██████████| 30.1MB / 30.1MB, 2.27MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 34.0MB / 34.0MB, 2.40MB/s  
+New Data Upload               : 100%|██████████| 30.1MB / 30.1MB, 2.17MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 34.0MB / 34.0MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[AProcessing Files (0 / 1)      :  11%|█         | 3.81MB / 35.7MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 3.81MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.35MB / 35.7MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        | 4.35MB / 35.7MB,  397kB/s  
+New Data Upload               :   2%|▏         |  539kB / 31.9MB, 52.3kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.35MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.35MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.35MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  17%|█▋        | 5.97MB / 35.7MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        | 5.97MB / 35.7MB,  537kB/s  
+New Data Upload               :   7%|▋         | 2.16MB / 31.9MB,  205kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  23%|██▎       | 8.12MB / 35.7MB            [A[AProcessing Files (0 / 1)      :  23%|██▎       | 8.12MB / 35.7MB,  738kB/s  
+New Data Upload               :  14%|█▎        | 4.31MB / 31.9MB,  410kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  38%|███▊      | 13.5MB / 35.7MB            [A[AProcessing Files (0 / 1)      :  38%|███▊      | 13.5MB / 35.7MB, 1.25MB/s  
+New Data Upload               :  30%|███       | 9.70MB / 31.9MB,  920kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  70%|██████▉   | 24.8MB / 35.7MB            [A[AProcessing Files (0 / 1)      :  70%|██████▉   | 24.8MB / 35.7MB, 2.31MB/s  
+New Data Upload               :  66%|██████▌   | 21.0MB / 31.9MB, 1.99MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 35.7MB / 35.7MB, 3.32MB/s  
+New Data Upload               : 100%|█████████▉| 31.9MB / 31.9MB, 3.00MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 35.7MB / 35.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 35.7MB / 35.7MB, 2.86MB/s  
+New Data Upload               : 100%|██████████| 31.9MB / 31.9MB, 2.58MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 35.7MB / 35.7MB, 2.75MB/s  
+New Data Upload               : 100%|██████████| 31.9MB / 31.9MB, 2.49MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 35.7MB / 35.7MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.81MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.81MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  10%|█         | 3.81MB / 37.4MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  10%|█         | 3.84MB / 37.4MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|█         | 3.84MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.38MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        | 4.38MB / 37.4MB,  397kB/s  
+New Data Upload               :   2%|▏         |  538kB / 33.6MB, 52.1kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.38MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.38MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.38MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 4.92MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        | 4.92MB / 37.4MB,  433kB/s  
+New Data Upload               :   3%|▎         | 1.08MB / 33.6MB,  102kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  13%|█▎        | 4.92MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  15%|█▍        | 5.46MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  15%|█▍        | 5.46MB / 37.4MB,  476kB/s  
+New Data Upload               :   5%|▍         | 1.61MB / 33.6MB,  151kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  17%|█▋        | 6.53MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        | 6.53MB / 37.4MB,  573kB/s  
+New Data Upload               :   8%|▊         | 2.69MB / 33.6MB,  252kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  28%|██▊       | 10.3MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  28%|██▊       | 10.3MB / 37.4MB,  925kB/s  
+New Data Upload               :  19%|█▉        | 6.46MB / 33.6MB,  606kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  46%|████▋     | 17.3MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  46%|████▋     | 17.3MB / 37.4MB, 1.58MB/s  
+New Data Upload               :  40%|████      | 13.5MB / 33.6MB, 1.26MB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  88%|████████▊ | 32.9MB / 37.4MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ | 32.9MB / 37.4MB, 3.03MB/s  
+New Data Upload               :  87%|████████▋ | 29.1MB / 33.6MB, 2.72MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 37.4MB / 37.4MB, 3.43MB/s  
+New Data Upload               : 100%|█████████▉| 33.5MB / 33.6MB, 3.12MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 37.4MB / 37.4MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 37.4MB / 37.4MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 37.4MB / 37.4MB, 2.72MB/s  
+New Data Upload               : 100%|██████████| 33.6MB / 33.6MB, 2.47MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 37.4MB / 37.4MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 37.4MB / 37.4MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 37.4MB / 37.4MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 37.4MB / 37.4MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 37.4MB / 37.4MB, 2.64MB/s  
+New Data Upload               : 100%|██████████| 33.6MB / 33.6MB, 2.40MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 37.4MB / 37.4MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 3.81MB / 38.7MB,  376kB/s  
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.35MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  11%|█         | 4.35MB / 38.7MB,  407kB/s  
+New Data Upload               :   2%|▏         |  538kB / 34.9MB, 52.2kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.35MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.35MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.35MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  15%|█▌        | 5.96MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  15%|█▌        | 5.96MB / 38.7MB,  546kB/s  
+New Data Upload               :   6%|▌         | 2.15MB / 34.9MB,  205kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  18%|█▊        | 7.04MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        | 7.04MB / 38.7MB,  644kB/s  
+New Data Upload               :   9%|▉         | 3.23MB / 34.9MB,  306kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  27%|██▋       | 10.3MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  27%|██▋       | 10.3MB / 38.7MB,  946kB/s  
+New Data Upload               :  19%|█▊        | 6.46MB / 34.9MB,  612kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  46%|████▌     | 17.8MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  46%|████▌     | 17.8MB / 38.7MB, 1.65MB/s  
+New Data Upload               :  40%|████      | 14.0MB / 34.9MB, 1.32MB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  86%|████████▋ | 33.4MB / 38.7MB            [A[AProcessing Files (0 / 1)      :  86%|████████▋ | 33.4MB / 38.7MB, 3.12MB/s  
+New Data Upload               :  85%|████████▍ | 29.6MB / 34.9MB, 2.79MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 38.7MB / 38.7MB, 3.59MB/s  
+New Data Upload               : 100%|█████████▉| 34.9MB / 34.9MB, 3.26MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 38.7MB / 38.7MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 38.7MB / 38.7MB, 3.03MB/s  
+New Data Upload               : 100%|██████████| 34.9MB / 34.9MB, 2.76MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 38.7MB / 38.7MB, 2.91MB/s  
+New Data Upload               : 100%|██████████| 34.9MB / 34.9MB, 2.65MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 38.7MB / 38.7MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 3.81MB / 39.9MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.81MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 3.85MB / 39.9MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 3.85MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.39MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  11%|█         | 4.39MB / 39.9MB,  394kB/s  
+New Data Upload               :   1%|▏         |  539kB / 36.0MB, 52.0kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.39MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.39MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 4.93MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        | 4.93MB / 39.9MB,  434kB/s  
+New Data Upload               :   3%|▎         | 1.08MB / 36.0MB,  102kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  18%|█▊        | 7.08MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        | 7.08MB / 39.9MB,  636kB/s  
+New Data Upload               :   9%|▉         | 3.23MB / 36.0MB,  307kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  27%|██▋       | 10.9MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  27%|██▋       | 10.9MB / 39.9MB,  989kB/s  
+New Data Upload               :  19%|█▉        | 7.00MB / 36.0MB,  663kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  49%|████▉     | 19.5MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  49%|████▉     | 19.5MB / 39.9MB, 1.80MB/s  
+New Data Upload               :  43%|████▎     | 15.6MB / 36.0MB, 1.47MB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  92%|█████████▏| 36.7MB / 39.9MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏| 36.7MB / 39.9MB, 3.41MB/s  
+New Data Upload               :  91%|█████████▏| 32.9MB / 36.0MB, 3.09MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 39.9MB / 39.9MB, 3.68MB/s  
+New Data Upload               : 100%|█████████▉| 36.0MB / 36.0MB, 3.36MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 39.9MB / 39.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 39.9MB / 39.9MB, 3.17MB/s  
+New Data Upload               : 100%|██████████| 36.0MB / 36.0MB, 2.89MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 39.9MB / 39.9MB, 3.03MB/s  
+New Data Upload               : 100%|██████████| 36.0MB / 36.0MB, 2.77MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 39.9MB / 39.9MB            
++ true
++ sleep 900
++ python3 /workspace/upload.py progress
+tar: srv_qwen.log: file changed as we read it
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.81MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.81MB / 40.9MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 3.81MB / 40.9MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.83MB / 40.9MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 3.83MB / 40.9MB,   ???B/s  
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.83MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.83MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.83MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:   9%|▉         | 3.83MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 4.01MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 4.01MB / 40.9MB,  378kB/s  
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 4.01MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 4.01MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 4.01MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  10%|▉         | 4.01MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.55MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  11%|█         | 4.55MB / 40.9MB,  412kB/s  
+New Data Upload               :   1%|▏         |  539kB / 36.9MB, 52.1kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.55MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.55MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  11%|█         | 4.55MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz:  12%|█▏        | 5.09MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        | 5.09MB / 40.9MB,  448kB/s  
+New Data Upload               :   3%|▎         | 1.08MB / 36.9MB,  102kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  14%|█▎        | 5.63MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  14%|█▎        | 5.63MB / 40.9MB,  495kB/s  
+New Data Upload               :   4%|▍         | 1.62MB / 36.9MB,  152kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  16%|█▋        | 6.70MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  16%|█▋        | 6.70MB / 40.9MB,  593kB/s  
+New Data Upload               :   7%|▋         | 2.69MB / 36.9MB,  253kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  26%|██▌       | 10.5MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  26%|██▌       | 10.5MB / 40.9MB,  945kB/s  
+New Data Upload               :  18%|█▊        | 6.46MB / 36.9MB,  609kB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  43%|████▎     | 17.5MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     | 17.5MB / 40.9MB, 1.60MB/s  
+New Data Upload               :  36%|███▋      | 13.5MB / 36.9MB, 1.27MB/s  [A
+
+  ...ace/sdr_agent_results.tgz:  81%|████████  | 33.1MB / 40.9MB            [A[AProcessing Files (0 / 1)      :  81%|████████  | 33.1MB / 40.9MB, 3.06MB/s  
+New Data Upload               :  79%|███████▉  | 29.1MB / 36.9MB, 2.73MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 40.9MB / 40.9MB, 3.77MB/s  
+New Data Upload               : 100%|█████████▉| 36.9MB / 36.9MB, 3.44MB/s  [A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|█████████▉| 40.9MB / 40.9MB            [A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 40.9MB / 40.9MB, 2.91MB/s  
+New Data Upload               : 100%|██████████| 36.9MB / 36.9MB, 2.66MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 40.9MB / 40.9MB, 2.81MB/s  
+New Data Upload               : 100%|██████████| 36.9MB / 36.9MB, 2.57MB/s  
+Validating                    : ██████████| 100%            
+  ...ace/sdr_agent_results.tgz: 100%|██████████| 40.9MB / 40.9MB            
++ true
++ sleep 900
++ echo CAMPAIGN_DONE
++ kill 6386
++ python3 /workspace/upload.py done

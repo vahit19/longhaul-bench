@@ -1,0 +1,122 @@
+120 arms 10 operators
+04:49:21 runs/sdr_agent/AALA/frozen skip
+04:49:21 runs/sdr_agent/AALA/compress-p0.4 skip
+04:49:21 runs/sdr_agent/AALA/rcdecay-p0.4 skip
+04:49:21 runs/sdr_agent/AALA/dsupport-p0.4 skip
+06:51:33 runs/sdr_agent/ASAA/frozen rc=0 7331s
+06:51:33 runs/sdr_agent/ASAA/compress-p0.4 skip
+06:51:33 runs/sdr_agent/ASAA/rcdecay-p0.4 skip
+06:51:33 runs/sdr_agent/ASAA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/CALA/frozen rc=0 8893s
+07:17:34 runs/sdr_agent/CALA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/CALA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/CALA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/DALA/frozen skip
+07:17:34 runs/sdr_agent/DALA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/DALA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/DALA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/FDEA/frozen skip
+07:17:34 runs/sdr_agent/FDEA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/FDEA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/FDEA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/IPXA/frozen skip
+07:17:34 runs/sdr_agent/IPXA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/IPXA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/IPXA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/SWAA/frozen rc=0 7686s
+07:17:34 runs/sdr_agent/SWAA/compress-p0.4 rc=0 5397s
+07:17:34 runs/sdr_agent/SWAA/rcdecay-p0.4 rc=0 5243s
+07:17:34 runs/sdr_agent/SWAA/dsupport-p0.4 rc=0 5270s
+07:17:34 runs/sdr_agent/SWIA/frozen skip
+07:17:34 runs/sdr_agent/SWIA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/SWIA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/SWIA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/VNAA/frozen skip
+07:17:34 runs/sdr_agent/VNAA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/VNAA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/VNAA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/YENA/frozen skip
+07:17:34 runs/sdr_agent/YENA/compress-p0.4 skip
+07:17:34 runs/sdr_agent/YENA/rcdecay-p0.4 skip
+07:17:34 runs/sdr_agent/YENA/dsupport-p0.4 skip
+07:17:34 runs/sdr_agent/AALA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/AALA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/ASAA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/ASAA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/CALA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/CALA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/DALA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/DALA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/FDEA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/FDEA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/IPXA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/IPXA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/SWAA/compress-p0.4-k1 rc=0 7577s
+07:17:34 runs/sdr_agent/SWAA/rcdecay-p0.4-k1 rc=0 6949s
+07:17:34 runs/sdr_agent/SWIA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/SWIA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/VNAA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/VNAA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/YENA/compress-p0.4-k1 skip
+07:17:34 runs/sdr_agent/YENA/rcdecay-p0.4-k1 skip
+07:17:34 runs/sdr_agent/AALA/compress-p0 skip
+07:17:34 runs/sdr_agent/AALA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/AALA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/ASAA/compress-p0 skip
+07:17:34 runs/sdr_agent/ASAA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/ASAA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/CALA/compress-p0 skip
+07:17:34 runs/sdr_agent/CALA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/CALA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/DALA/compress-p0 skip
+07:17:34 runs/sdr_agent/DALA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/DALA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/FDEA/compress-p0 skip
+07:17:34 runs/sdr_agent/FDEA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/FDEA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/IPXA/compress-p0 skip
+07:17:34 runs/sdr_agent/IPXA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/IPXA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/SWAA/compress-p0 rc=0 5354s
+07:17:34 runs/sdr_agent/SWAA/rcdecay-p0 rc=0 5286s
+07:17:34 runs/sdr_agent/SWAA/dsupport-p0 rc=0 5195s
+07:17:34 runs/sdr_agent/SWIA/compress-p0 skip
+07:17:34 runs/sdr_agent/SWIA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/SWIA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/VNAA/compress-p0 skip
+07:17:34 runs/sdr_agent/VNAA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/VNAA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/YENA/compress-p0 skip
+07:17:34 runs/sdr_agent/YENA/rcdecay-p0 skip
+07:17:34 runs/sdr_agent/YENA/dsupport-p0 skip
+07:17:34 runs/sdr_agent/AALA/compress-p0-k1 skip
+07:17:34 runs/sdr_agent/AALA/rcdecay-p0-k1 skip
+07:17:34 runs/sdr_agent/AALA/dsupport-p0.4-k1 skip
+07:17:34 runs/sdr_agent/ASAA/compress-p0-k1 skip
+07:17:34 runs/sdr_agent/ASAA/rcdecay-p0-k1 skip
+07:17:34 runs/sdr_agent/ASAA/dsupport-p0.4-k1 skip
+07:17:34 runs/sdr_agent/CALA/compress-p0-k1 skip
+07:17:34 runs/sdr_agent/CALA/rcdecay-p0-k1 skip
+07:17:34 runs/sdr_agent/CALA/dsupport-p0.4-k1 skip
+07:17:34 runs/sdr_agent/DALA/compress-p0-k1 skip
+07:17:34 runs/sdr_agent/DALA/rcdecay-p0-k1 skip
+07:17:34 runs/sdr_agent/DALA/dsupport-p0.4-k1 skip
+07:17:34 runs/sdr_agent/FDEA/compress-p0-k1 skip
+07:17:34 runs/sdr_agent/FDEA/rcdecay-p0-k1 skip
+07:17:34 runs/sdr_agent/FDEA/dsupport-p0.4-k1 skip
+07:17:34 runs/sdr_agent/IPXA/compress-p0-k1 skip
+07:17:34 runs/sdr_agent/IPXA/rcdecay-p0-k1 skip
+07:17:34 runs/sdr_agent/IPXA/dsupport-p0.4-k1 skip
+07:17:34 runs/sdr_agent/SWAA/compress-p0-k1 rc=0 6859s
+07:19:33 runs/sdr_agent/SWAA/rcdecay-p0-k1 rc=0 3817s
+07:20:51 runs/sdr_agent/SWAA/dsupport-p0.4-k1 rc=0 3846s
+07:20:51 runs/sdr_agent/SWIA/compress-p0-k1 skip
+07:20:51 runs/sdr_agent/SWIA/rcdecay-p0-k1 skip
+07:20:51 runs/sdr_agent/SWIA/dsupport-p0.4-k1 skip
+07:20:51 runs/sdr_agent/VNAA/compress-p0-k1 skip
+07:20:51 runs/sdr_agent/VNAA/rcdecay-p0-k1 skip
+07:20:51 runs/sdr_agent/VNAA/dsupport-p0.4-k1 skip
+07:20:51 runs/sdr_agent/YENA/compress-p0-k1 skip
+07:20:51 runs/sdr_agent/YENA/rcdecay-p0-k1 skip
+07:20:51 runs/sdr_agent/YENA/dsupport-p0.4-k1 skip
+CAMPAIGN_DONE

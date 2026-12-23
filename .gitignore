@@ -27,3 +27,6 @@ runs/api_gemma4b_*/
 runs/dl_*/
 runs/eswa_dl*/
 docs/eswa/round2_pre_ds/
+runs/lh/
+runs/**/srv_qwen.log
+runs/srv_qwen.log

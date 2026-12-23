@@ -1,0 +1,102 @@
+{
+  "operator": "reflect",
+  "policy": "compress",
+  "budget": 100,
+  "feedback_noise": 0.4,
+  "episodes": 2000,
+  "exact_accuracy": 0.042,
+  "memory_hit_rate": 0.9975,
+  "final_memory": {
+    "entries": 100,
+    "bytes": 16032,
+    "evictions": 1086
+  },
+  "gate_stats": {
+    "write_rejections": 0,
+    "read_filtered": 0
+  },
+  "peak_system_rss_mb": 10741,
+  "latency_p50_s": 2.87,
+  "probe_curve": [
+    {
+      "after_episode": 100,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 200,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 300,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 400,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 500,
+      "probe_exact": 0.2
+    },
+    {
+      "after_episode": 600,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 700,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 800,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 900,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 1000,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 1100,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 1200,
+      "probe_exact": 0.4
+    },
+    {
+      "after_episode": 1300,
+      "probe_exact": 0.2
+    },
+    {
+      "after_episode": 1400,
+      "probe_exact": 0.2
+    },
+    {
+      "after_episode": 1500,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 1600,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 1700,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 1800,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 1900,
+      "probe_exact": 0
+    },
+    {
+      "after_episode": 2000,
+      "probe_exact": 0
+    }
+  ]
+}

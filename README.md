@@ -151,9 +151,9 @@ python environments/generator.py --seed 100 --episodes 1000 --out runs/replay_wo
 python environments/generator.py --seed 43 --episodes 1000 --calibrated --out runs/calibrated_worlds/c43 # AI4I-calibrated
 ```
 
-### Case retention under miscoded maintenance feedback (ESWA study, 2026-12)
+### Case retention under miscoded maintenance feedback (2026-12)
 
-This study compares eleven retention policies for the agent's case base under five models of noisy work-order feedback (independent, fault-specific, bursty, systematic and self-reinforcing "echo" miscoding), on 40 generated plants and on 10 real-record plants built from the public FAA Service Difficulty Reporting System. The case base depends only on the episode stream, the feedback seed and the configuration, never on the model's answers, so every policy can be compared by **exact replay** without a language model; agent runs then check the replay on the released plants.
+This study compares eleven retention policies for the agent's case base under five models of noisy work-order feedback (independent, fault-specific, bursty, systematic and self-reinforcing "echo" miscoding), on 40 generated plants and on 10 real-record plants built from the public FAA Service Difficulty Reporting System. The case base depends only on the episode stream, the feedback seed and the configuration, never on the model's answers, so every policy can be compared by **exact replay** without a language model; agent runs then check the replay, on the released plants and on the real records.
 
 Policies (`agents/maintenance.py`): FIFO/compress, LRU, LFU, relative coverage (RC), ENN editing, support-weighted, MemoryBank-style and Generative-Agents-style recency, and three derived rules: RC-posterior, **CPD** (coverage × posterior correctness given support × age decay, τ = 1000 episodes) and **decayed support** (each confirmation weighted by λ^age, λ = 0.999). An oracle reference (`oracle_cpd`) that sees the true labels bounds the headroom.
 
@@ -173,8 +173,17 @@ Policies (`agents/maintenance.py`): FIFO/compress, LRU, LFU, relative coverage (
 | Agent statistics, replay check, accuracy prediction from Lemma 1, graded recall, incomplete-manual split, audit size | `scripts/eswa_agent_stats.py --out docs/eswa/agent_stats.json` | `docs/eswa/agent_stats.json` |
 | Agent contrast table | `scripts/eswa_agent_table.py` | table rows |
 | Composition of the recalled blocks (share with two or more correct records) per policy; `--seeds` repeats CPD vs decayed support over ten feedback seeds | `scripts/eswa_multicopy.py` | `docs/eswa/multicopy.json`, `multicopy_seeds.json` |
+| Agent campaign on the real records: 12 arms x 10 operators x 2,000 episodes | host setup `scripts/sdr_pod_setup.sh` (`NP`, `CTX` set the slots and the context) | `runs/sdr_agent_final/` |
+| Statistics of the real-record campaign, including the difference-of-losses test and the batch check | `scripts/sdr_agent_stats.py` | `docs/neuro/sdr_agent_stats.json` |
+| Tables of the real-record campaign | `scripts/sdr_agent_tables.py` | table rows |
+| Reference check: every DOI resolved against Crossref and DataCite | `scripts/check_refs.py <bibfile>` | report on stdout |
+| Journal-rule check of the manuscript source | `scripts/neuro_checks.py` | report on stdout |
 
 Greedy decoding with llama.cpp is not bit-reproducible across GPU types or batch loads: a test-retest of one configuration (tier 10) on an RTX 3090 instead of the RTX 4090 changed 19% of its diagnoses and its accuracy by 2.6 points. `eswa_agent_stats.py` therefore contrasts only arms that ran together on one host, and the matched replication (tiers 12–13) runs all arms of a plant on one host. The replay scripts need only Python and the plant files; the grids take a few hours on a 16-core CPU (`--jobs`). The agent campaign needs a single GPU with 24 GB; `pod_setup.sh` verifies the GGUF files against `runs/gpu_provenance/sha.txt` before any run.
+
+`llama-server` splits its context between concurrent slots: each request may use `CTX / NP` tokens, so the default `-np 32 -c 131072` leaves 4,096 per slot. In the real-record campaign 14 of the 120 arms exceeded that when `manual_search` returned the longest rows of one operator (one row reaches 9 KB), and they were rerun with `NP=12 CTX=393216`, i.e. 32,768 per slot, on a second GPU of the same model; the 106 arms that had finished were not touched and are byte-identical. `runs/sdr_agent_final/campaign.log` lists the 14, and `sdr_agent_stats.py` recomputes every contrast whose two arms fall in different batches for an operator, without that operator.
+
+What is deposited for the case-retention study: the generator, the replay engine, the agent harness, all plants, `summary.json`, `results.jsonl` and `run.log` of every run, and the scripts that produce every table, figure and statistic. The raw model transcripts (`traces.jsonl`) and the `llama-server` logs are not, because of their size; every number in the paper is recomputed from `results.jsonl`.
 
 ### M4 night matrix — 995 episodes/arm on `longhaul-v0-standard` (single seed, PILOT)
 

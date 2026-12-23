@@ -1,0 +1,10 @@
++ cd models
++ grep -E qwen.gguf /workspace/lh/runs/gpu_provenance/sha.txt
++ sha256sum -c -
+qwen.gguf: OK
+version: 1 (0512ef1)
+built with GNU 11.4.0 for Linux x86_64
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+llama-server -np 12 -c 393216 (32768 tokens per slot)
+16218
