@@ -175,6 +175,7 @@ Policies (`agents/maintenance.py`): FIFO/compress, LRU, LFU, relative coverage (
 | Composition of the recalled blocks (share with two or more correct records) per policy; `--seeds` repeats CPD vs decayed support over ten feedback seeds | `scripts/eswa_multicopy.py` | `docs/eswa/multicopy.json`, `multicopy_seeds.json` |
 | Agent campaign on the real records: 12 arms x 10 operators x 2,000 episodes | host setup `scripts/sdr_pod_setup.sh` (`NP`, `CTX` set the slots and the context) | `runs/sdr_agent_final/` |
 | Statistics of the real-record campaign, including the difference-of-losses test and the batch check | `scripts/sdr_agent_stats.py` | `docs/neuro/sdr_agent_stats.json` |
+| Conditional effects on the real records and the model-free baselines (top-1 recalled record; most recent earlier solution) | `scripts/sdr_agent_delta.py` | `docs/neuro/sdr_agent_delta.json` |
 | Tables of the real-record campaign | `scripts/sdr_agent_tables.py` | table rows |
 | Reference check: every DOI resolved against Crossref and DataCite | `scripts/check_refs.py <bibfile>` | report on stdout |
 | Journal-rule check of the manuscript source | `scripts/neuro_checks.py` | report on stdout |

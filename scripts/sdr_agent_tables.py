@@ -59,6 +59,31 @@ def arm_rows(d):
     return out
 
 
+DELTA = ROOT / "docs" / "neuro" / "sdr_agent_delta.json"
+
+LABEL = {"compress": "FIFO/compress", "rcdecay": "CPD", "dsupport": "Decayed support"}
+
+
+def delta_rows(d):
+    """pi, Delta+-, the model-free top-1 lookup and the agent, one row per arm."""
+    out = []
+    for depth, suffix in ((r"Three recalled records ($k=3$)", ""),
+                          (r"One recalled record ($k=1$)", "-k1")):
+        if suffix:
+            out.append(r"\addlinespace")
+        out.append(r"\multicolumn{6}{l}{\textit{%s}} \\" % depth)
+        for key in ("compress", "rcdecay", "dsupport"):
+            for p, ptxt in (("p0", "clean"), ("p0.4", "$p=0.4$")):
+                arm = f"{key}-{p}{suffix}"
+                v = d["conditional"]["arms"].get(arm)
+                if v is None:
+                    continue
+                out.append(r"\quad %s, %s & %.3f & %+.1f & %+.1f & %.1f & %.1f \\" % (
+                    LABEL[key], ptxt, v["pi"], v["d_plus"], v["d_minus"],
+                    v["top1_pct"], v["agent_pct"]))
+    return out
+
+
 FAMILY_TITLE = {
     "core": "Core contrasts",
     "rules": "Retention rules against the FIFO/compress baseline",
@@ -96,7 +121,10 @@ def main():
         "\n".join(arm_rows(d)) + "\n", encoding="utf-8", newline="\n")
     (OUT / "tab_sdr_agentc_rows.tex").write_text(
         "\n".join(contrast_rows(d)) + "\n", encoding="utf-8", newline="\n")
-    print("wrote tab_sdr_agent_rows.tex and tab_sdr_agentc_rows.tex")
+    dd = json.loads(DELTA.read_text(encoding="utf-8"))
+    (OUT / "tab_sdr_delta_rows.tex").write_text(
+        "\n".join(delta_rows(dd)) + "\n", encoding="utf-8", newline="\n")
+    print("wrote tab_sdr_agent_rows.tex, tab_sdr_agentc_rows.tex and tab_sdr_delta_rows.tex")
 
 
 if __name__ == "__main__":
